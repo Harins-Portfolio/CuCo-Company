@@ -2,7 +2,7 @@
 
 **A RevOps project for a Miami marketing and branding agency.** I replaced a hand-maintained monthly profitability spreadsheet, scattered client records and manual bid-hunting with one system that covers the whole revenue cycle: **opportunity → pipeline → won deal → recurring revenue → margin → forecast**. Everything runs on Google Workspace, so it costs **$0 a month**.
 
-**Role:** RevOps lead and builder: discovery, process design, data model, migration and implementation, end to end (Nov–Dec 2026).
+**Role:** RevOps lead and builder: discovery, process design, data model, migration and implementation, end to end.
 
 > **Try it:** run the app locally in demo mode (see [Run the demo](#run-the-demo)). The demo uses example data only. No client data is in this repository.
 
