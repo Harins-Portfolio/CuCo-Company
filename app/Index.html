@@ -84,7 +84,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   background: var(--surface); border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(7, 1fr);
   padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
 }
 .nav button { border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center;
@@ -243,6 +243,50 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
 .more { display: block; margin: 12px auto 0; }
 .avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; flex-shrink: 0; font-size: .9rem; }
 
+/* ---------- profit dashboard ---------- */
+.stats.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 620px) { .stats.four { grid-template-columns: 1fr 1fr; } .stats.four .stat:last-child { grid-column: auto; } }
+.stat .foot { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.stat.bad .value { color: var(--bad); }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.controls .tabs { margin-bottom: 0; padding-bottom: 0; }
+.controls select { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; min-height: 40px; font-weight: 600; color: var(--ink); max-width: 100%; }
+.filter-on { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 8px 8px 8px 14px; margin-bottom: 14px; font-weight: 600; }
+.bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 4px; }
+.bcol { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.bpair { height: 170px; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0, transparent 42px, var(--line) 42px, var(--line) 43px); }
+.bpair .b { width: min(42%, 16px); border-radius: 3px 3px 0 0; }
+.bpair .fee { background: var(--accent); }
+.bpair .cost { background: var(--muted); }
+.bcol.fc .b { opacity: .4; }
+.blabel { font-size: .72rem; color: var(--muted); margin-top: 4px; }
+.bcol.now .blabel { color: var(--ink); font-weight: 700; }
+.scale { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.bar-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.bar-row:last-child { border-bottom: 0; }
+.bar-row .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .95rem; }
+.bar-row .track { height: 8px; background: var(--bg); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.bar-row .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.mtable { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.mtable th, .mtable td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.mtable th:first-child, .mtable td:first-child { text-align: left; }
+.mtable th { color: var(--muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+.mtable tr.fc td { color: var(--muted); }
+.mtable tr.tap { cursor: pointer; }
+.mtable tr.tap:hover td { background: var(--bg); }
+.mtable tfoot td { font-weight: 700; border-bottom: 0; }
+.scroll-x { overflow-x: auto; }
+details.more-box { margin-top: 10px; }
+details.more-box summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.big-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--muted); font-size: .95rem; }
+.calc strong { color: var(--ink); }
+.money-r { text-align: right; }
+.money-r .title { font-weight: 700; }
+
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: up .18s ease-out; }
   @keyframes up { from { transform: translateY(24px); } to { transform: none; } }
@@ -275,7 +319,8 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-    invoice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M14.5 2.5V7H19M9.5 12h6M9.5 16h6"/></svg>',
+    profit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><rect x="4.5" y="11" width="3.5" height="9.5" rx="1"/><rect x="10.25" y="6" width="3.5" height="14.5" rx="1"/><rect x="16" y="3" width="3.5" height="17.5" rx="1"/></svg>',
+    project: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13.5" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"/></svg>',
     lead: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="3.5"/><path d="M4.5 20c.8-3.5 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M19 15v6M16 18h6"/></svg>'
   };
 
@@ -290,6 +335,11 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   var SERVICES = ['Branding', 'Website', 'Social media', 'Marketing strategy', 'Content & creative', 'Ads', 'SEO', 'Government contract', 'Other'];
   var SOURCES = ['Referral', 'Website', 'Instagram', 'LinkedIn', 'Event', 'Government bid', 'Past client', 'Other'];
   var CLIENT_STATUS = ['Active', 'Paused', 'Past'];
+  // the same groups as the owner's monthly Excel
+  var OWN_COSTS = 'CuCo own costs'; // rent, tools, CuCo's own hosting: not a client, so kept apart from client profit
+  var PROFIT_SERVICES = ['Social media', 'Website', 'Branding / Design / Email', 'Digital marketing / Events', 'Influencers', 'Other', OWN_COSTS];
+  var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   /* ================= small helpers ================= */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -325,11 +375,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ================= data ================= */
-  var DB = { clients: [], leads: [], tasks: [], invoices: [], notes: [], bids: [] };
+  var DB = { clients: [], leads: [], tasks: [], notes: [], bids: [], projects: [], months: [], checks: [] };
+  var TABLE_KEYS = ['clients', 'leads', 'tasks', 'notes', 'bids', 'projects', 'months', 'checks'];
   var NET = null; // LinkedIn network: loaded only when opened (can be 9,000+ people)
   var LIVE = typeof google !== 'undefined' && google.script && google.script.run;
   var CODE_KEY = 'cuco-office-code';
-  var DEMO_KEY = 'cuco-office-demo-v2';
+  var DEMO_KEY = 'cuco-office-demo-v3';
   var DEMO_NET_KEY = 'cuco-office-demo-net-v2';
 
   var Live = {
@@ -343,7 +394,8 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     remove: function (type, id) { return Live.call('remove', { type: type, id: id }); },
     loadNetwork: function () { return Live.call('loadNetwork'); },
     importNetwork: function (rows) { return Live.call('importNetwork', { rows: rows }); },
-    checkBids: function () { return Live.call('checkBids'); }
+    checkBids: function () { return Live.call('checkBids'); },
+    bulkSave: function (records) { return Live.call('bulkSave', { records: records }); }
   };
   var Demo = {
     persist: function () { store(DEMO_KEY, JSON.stringify(DB)); if (NET) store(DEMO_NET_KEY, JSON.stringify(NET)); },
@@ -366,24 +418,36 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       Demo.persist();
       return Promise.resolve({ added: added, skipped: rows.length - added });
     },
-    checkBids: function () { return new Promise(function (res) { setTimeout(function () { res({ checked: 0, added: 0, newMatches: [], errors: [] }); }, 600); }); }
+    checkBids: function () { return new Promise(function (res) { setTimeout(function () { res({ checked: 0, added: 0, newMatches: [], errors: [] }); }, 600); }); },
+    bulkSave: function (records) {
+      var out = {};
+      ['clients', 'projects', 'months'].forEach(function (type) {
+        var list = records[type] || [];
+        out[type] = list.length;
+        list.forEach(function (rec) { var L = DB[type], i = L.findIndex(function (r) { return r.id === rec.id; }); if (i >= 0) L[i] = rec; else L.push(rec); });
+      });
+      Demo.persist();
+      return Promise.resolve(out);
+    }
   };
   var Backend = LIVE ? Live : Demo;
 
   function seed() {
     var t = today();
     var c1 = 'ex-c1', c2 = 'ex-c2', c3 = 'ex-c3';
-    var now = new Date().toISOString();
+    var now = new Date().toISOString(), m0 = thisMonth();
     return {
       clients: [
         { id: c1, name: 'Sunrise Bakery (example)', contact: 'Ana Rivera', email: 'ana@example.com', phone: '(305) 555-0101', service: 'Branding', status: 'Active', notes: '', created: now },
         { id: c2, name: 'Bayside Dental (example)', contact: 'Luis Gomez', email: 'luis@example.com', phone: '(305) 555-0102', service: 'Website', status: 'Active', notes: '', created: now },
-        { id: c3, name: 'Coral Tennis Club (example)', contact: 'Kim Lee', email: 'kim@example.com', phone: '(305) 555-0103', service: 'Social media', status: 'Paused', notes: '', created: now }
+        { id: c3, name: 'Coral Tennis Club (example)', contact: 'Kim Lee', email: 'kim@example.com', phone: '(305) 555-0103', service: 'Social media', status: 'Paused', notes: '', created: now },
+        { id: 'ex-c4', name: 'Harbor Law (example)', contact: 'Pat Diaz', email: 'pat@example.com', phone: '', service: 'Branding', status: 'Active', notes: '', created: now },
+        { id: 'ex-c5', name: 'Miami Food Fest (example)', contact: 'Rosa Cruz', email: 'rosa@example.com', phone: '', service: 'Other', status: 'Active', notes: '', created: now }
       ],
       leads: [
-        { id: 'ex-l1', name: 'Palm Realty Group (example)', contact: 'Sam Ortiz', email: 'sam@example.com', phone: '', source: 'Referral', service: 'Website', value: '12000', stage: 'proposal', nextFollowUp: addDays(t, -2), notes: '', created: now },
+        { id: 'ex-l1', name: 'Palm Realty Group (example)', contact: 'Sam Ortiz', email: 'sam@example.com', phone: '', source: 'Referral', service: 'Website', value: '12000', cost: '5000', billing: 'One-off', stage: 'proposal', nextFollowUp: addDays(t, -2), notes: '', created: now },
         { id: 'ex-l2', name: 'City Library RFQ (example)', contact: '', email: '', phone: '', source: 'Government bid', service: 'Marketing strategy', value: '30000', stage: 'new', nextFollowUp: t, notes: 'Deadline for questions is next Friday.', created: now },
-        { id: 'ex-l3', name: 'Fresh Eats Cafe (example)', contact: 'Jo Park', email: 'jo@example.com', phone: '(305) 555-0104', source: 'Instagram', service: 'Social media', value: '3600', stage: 'talking', nextFollowUp: addDays(t, 4), notes: '', created: now },
+        { id: 'ex-l3', name: 'Fresh Eats Cafe (example)', contact: 'Jo Park', email: 'jo@example.com', phone: '(305) 555-0104', source: 'Instagram', service: 'Social media', value: '900', cost: '350', billing: 'Monthly', stage: 'talking', nextFollowUp: addDays(t, 4), notes: '', created: now },
         { id: 'ex-l4', name: 'Harbor Law (example)', contact: 'Pat Diaz', email: 'pat@example.com', phone: '', source: 'Website', service: 'Branding', value: '8000', stage: 'won', nextFollowUp: '', notes: '', created: now }
       ],
       tasks: [
@@ -392,10 +456,17 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
         { id: 'ex-t3', title: 'Post a client story on Instagram', clientId: '', due: addDays(t, 3), done: '', created: now },
         { id: 'ex-t4', title: 'Final brand guide PDF for Sunrise', clientId: c1, due: addDays(t, -6), done: 'yes', created: now }
       ],
-      invoices: [
-        { id: 'ex-i1', clientId: c1, number: '1001', amount: '3250', issued: addDays(t, -40), due: addDays(t, -10), paidOn: addDays(t, -12), notes: 'Deposit', created: now },
-        { id: 'ex-i2', clientId: c2, number: '1002', amount: '4900', issued: addDays(t, -35), due: addDays(t, -5), paidOn: '', notes: '', created: now },
-        { id: 'ex-i3', clientId: c1, number: '1003', amount: '3250', issued: addDays(t, -3), due: addDays(t, 27), paidOn: '', notes: '', created: now }
+      projects: [
+        { id: 'ex-p1', clientId: c1, name: 'Social media', service: 'Social media', team: 'Ana, Leo (example)', start: ymAdd(m0, -11), end: '', fee: '1200', cost: '450', notes: '', created: now },
+        { id: 'ex-p2', clientId: c2, name: 'New website', service: 'Website', team: 'Marco (example)', start: ymAdd(m0, -4), end: ymAdd(m0, -2), fee: '2500', cost: '1400', notes: '', created: now },
+        { id: 'ex-p3', clientId: c2, name: 'Hosting', service: 'Website', team: '', start: ymAdd(m0, -6), end: '', fee: '120', cost: '30', notes: '', created: now },
+        { id: 'ex-p4', clientId: c3, name: 'Social media', service: 'Social media', team: 'Leo (example)', start: ymAdd(m0, -10), end: ymAdd(m0, -3), fee: '800', cost: '380', notes: '', created: now },
+        { id: 'ex-p5', clientId: 'ex-c4', name: 'Brand identity', service: 'Branding / Design / Email', team: 'Sara (example)', start: m0, end: ymAdd(m0, 2), fee: '2000', cost: '900', notes: '', created: now },
+        { id: 'ex-p6', clientId: 'ex-c5', name: 'Festival campaign', service: 'Digital marketing / Events', team: 'Ana, Marco (example)', start: ymAdd(m0, -2), end: '', fee: '1500', cost: '1650', notes: '', created: now }
+      ],
+      months: [
+        { id: 'ex-m1', projectId: 'ex-p1', month: ymAdd(m0, -4), fee: '1500', cost: '520', created: now },
+        { id: 'ex-m2', projectId: 'ex-p2', month: ymAdd(m0, -4), fee: '4000', cost: '1800', created: now }
       ],
       bids: [
         { id: 'ex-b1', key: 'ex1', source: 'Miami-Dade County (INFORMS)', agency: 'Miami-Dade County', title: 'Public health awareness campaign: creative, media buying and social media (example)', ref: 'EX-2026-101', url: '', posted: addDays(t, -3), due: addDays(t, 12), description: 'Small Business Enterprise (SBE) set-aside. The County seeks a firm for creative development, bilingual media buying and social media management for a public awareness campaign.', status: 'new', created: now },
@@ -490,6 +561,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     if (type === 'network') NET = NET.filter(function (r) { return r.id !== id; });
     else DB[type] = DB[type].filter(function (r) { return r.id !== id; });
     var p = Backend.remove(type, id);
+    if (type === 'projects') DB.months.filter(function (r) { return r.projectId === id; }).forEach(function (r) { remove('months', r.id); });
     if (type !== 'notes') {
       DB.notes.filter(function (n) { return n.parentId === id; }).forEach(function (n) { remove('notes', n.id); });
     }
@@ -506,7 +578,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   function reload() { return Backend.load().then(function (d) { DB = normalise(d); render(); }); }
   function normalise(d) {
     var out = {};
-    ['clients', 'leads', 'tasks', 'invoices', 'notes', 'bids'].forEach(function (k) { out[k] = (d && d[k]) || []; });
+    TABLE_KEYS.forEach(function (k) { out[k] = (d && d[k]) || []; });
     return out;
   }
 
@@ -515,28 +587,114 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   function followUpsDue() { return openLeads().filter(function (l) { return l.nextFollowUp && daysFromToday(l.nextFollowUp) <= 0; }).sort(byField('nextFollowUp')); }
   function openTasks() { return DB.tasks.filter(function (t) { return !t.done; }); }
   function tasksDue() { return openTasks().filter(function (t) { return t.due && daysFromToday(t.due) <= 0; }).sort(byField('due')); }
-  function unpaid() { return DB.invoices.filter(function (i) { return !i.paidOn; }); }
-  function overdueInvoices() { return unpaid().filter(function (i) { return i.due && daysFromToday(i.due) < 0; }).sort(byField('due')); }
   function sum(list, f) { return list.reduce(function (a, r) { return a + (Number(r[f]) || 0); }, 0); }
-  function paidThisMonth() {
-    var n = new Date(), pre = n.getFullYear() + '-' + pad(n.getMonth() + 1);
-    return DB.invoices.filter(function (i) { return i.paidOn && i.paidOn.slice(0, 7) === pre; });
-  }
   function byField(f) { return function (a, b) { return String(a[f] || '9999').localeCompare(String(b[f] || '9999')); }; }
-  function attentionCount() { return followUpsDue().length + tasksDue().length + overdueInvoices().length; }
+  function monthCheck(m) { return DB.checks.filter(function (c) { return c.month === m; })[0] || null; }
+  function projectsIn(m) {
+    return DB.projects.filter(function (p) { return activeIn(p, m); }).sort(function (a, b) {
+      return (isOwnCost(a) - isOwnCost(b)) || clientName(a.clientId).localeCompare(clientName(b.clientId)) || String(a.name).localeCompare(String(b.name));
+    });
+  }
+  // a quote's service → the matching Profit service
+  function profitService(s) {
+    return { 'Branding': 'Branding / Design / Email', 'Content & creative': 'Branding / Design / Email', 'Website': 'Website', 'Social media': 'Social media',
+      'Marketing strategy': 'Digital marketing / Events', 'Ads': 'Digital marketing / Events', 'SEO': 'Digital marketing / Events' }[s] || 'Other';
+  }
+  function leadProfit(l) { return Number(l.value) && l.cost !== '' && l.cost != null ? num(l.value) - num(l.cost) : null; }
+  function attentionCount() { return followUpsDue().length + tasksDue().length; }
+
+  /* ================= profit: projects × months =================
+     A project has a usual monthly fee and team cost from its first to its last month (no last month = ongoing).
+     "Project months" holds only the months that were different. Everything else is added up here,
+     so a total can never point at the wrong cell. */
+  function ym(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+  function thisMonth() { return ym(new Date()); }
+  function thisYear() { return new Date().getFullYear(); }
+  function ymAdd(m, n) { var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1 + n; y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12; return y + '-' + pad(mo + 1); }
+  function validYm(m) { return /^\d{4}-\d{2}$/.test(String(m || '')); }
+  function monthName(m) { return validYm(m) ? MONTH_SHORT[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4) : ''; }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+  function pct(fee, cost) { return fee ? Math.round((fee - cost) / fee * 100) : (cost ? -100 : 0); }
+  function marginChip(fee, cost) {
+    if (!fee && !cost) return '';
+    var p = pct(fee, cost), cls = p >= 40 ? 'good' : p >= 20 ? 'warn' : 'bad';
+    return '<span class="chip ' + cls + ' num">' + p + '% margin</span>';
+  }
+  function normName(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function clientByName(name) { var k = normName(name); return DB.clients.filter(function (c) { return normName(c.name) === k; })[0] || null; }
+  function isOwnClient(c) { return !!c && /^cuco( |$)/.test(normName(c.name)); }
+  /** A client account worked out from its projects: what's running now, last month of work, status. */
+  function accountInfo(c) {
+    var now = thisMonth(), ps = DB.projects.filter(function (p) { return p.clientId === c.id; });
+    var running = ps.filter(function (p) { return activeIn(p, now); });
+    var last = ps.reduce(function (m, p) { var e = p.end || now; return e > m ? e : m; }, '');
+    var first = ps.reduce(function (m, p) { return validYm(p.start) && (!m || p.start < m) ? p.start : m; }, '');
+    var status = !ps.length ? (c.status || 'Active') : running.length ? 'Active' : (c.status === 'Paused' ? 'Paused' : 'Past');
+    var services = []; running.forEach(function (p) { if (p.service && services.indexOf(p.service) < 0) services.push(p.service); });
+    return { projects: ps, running: running, last: last > now ? now : last, first: first, status: status, services: services };
+  }
+  function isOwnCost(p) { return p.service === OWN_COSTS || /^cuco( |$)/.test(normName(clientName(p.clientId))); }
+  function overrideMap() { var m = {}; DB.months.forEach(function (r) { m[r.projectId + '|' + r.month] = r; }); return m; }
+  function activeIn(p, m) { return validYm(p.start) && m >= p.start && (!p.end || m <= p.end); }
+  function monthValue(p, m, ov) {
+    var o = ov[p.id + '|' + m];
+    return { fee: o ? num(o.fee) : num(p.fee), cost: o ? num(o.cost) : num(p.cost), edited: !!o, forecast: m > thisMonth() };
+  }
+  function projectYears() {
+    var now = thisYear(), ys = {}; ys[now] = 1; ys[now + 1] = 1;
+    DB.projects.forEach(function (p) { if (validYm(p.start)) ys[+p.start.slice(0, 4)] = 1; if (validYm(p.end)) ys[+p.end.slice(0, 4)] = 1; });
+    return Object.keys(ys).map(Number).filter(function (y) { return y <= now + 1 && y >= now - 4; }).sort();
+  }
+  /** Adds up every project month of one year, for all clients or one. */
+  function profitYear(year, clientId) {
+    var ov = overrideMap(), y = String(year), months = [], byClient = {}, byService = {}, byProject = {}, own = { fee: 0, cost: 0, projects: [] };
+    for (var i = 1; i <= 12; i++) { var m = y + '-' + pad(i); months.push({ m: m, fee: 0, cost: 0, n: 0, forecast: m > thisMonth() }); }
+    function add(map, k, v) { var o = map[k] || (map[k] = { fee: 0, cost: 0, months: 0 }); o.fee += v.fee; o.cost += v.cost; o.months++; }
+    DB.projects.forEach(function (p) {
+      if (clientId && p.clientId !== clientId) return;
+      var mine = !clientId && isOwnCost(p); // all-clients view: CuCo's own costs go in their own box
+      months.forEach(function (b) {
+        if (!activeIn(p, b.m)) return;
+        var v = monthValue(p, b.m, ov);
+        if (mine) { own.fee += v.fee; own.cost += v.cost; add(byProject, p.id, v); if (own.projects.indexOf(p) < 0) own.projects.push(p); return; }
+        b.fee += v.fee; b.cost += v.cost; b.n++;
+        add(byClient, p.clientId || '-', v); add(byService, p.service || 'Other', v); add(byProject, p.id, v);
+      });
+    });
+    var total = months.reduce(function (a, b) { a.fee += b.fee; a.cost += b.cost; if (b.forecast && b.n) a.fc++; return a; }, { fee: 0, cost: 0, fc: 0 });
+    return { months: months, total: total, byClient: byClient, byService: byService, byProject: byProject, own: own };
+  }
+  function monthTotals(m) {
+    var ov = overrideMap(), o = { fee: 0, cost: 0, n: 0 };
+    DB.projects.forEach(function (p) { if (activeIn(p, m) && !isOwnCost(p)) { var v = monthValue(p, m, ov); o.fee += v.fee; o.cost += v.cost; o.n++; } });
+    return o;
+  }
+  /** One project from start to finish: what it has brought in so far and what is still to come. */
+  function projectLife(p) {
+    var ov = overrideMap(), now = thisMonth(), last = p.end || ((thisYear() + 1) + '-12');
+    var out = { soFar: { fee: 0, cost: 0, months: 0 }, ahead: { fee: 0, cost: 0, months: 0 }, ongoing: !p.end, until: last };
+    if (!validYm(p.start)) return out;
+    for (var m = p.start, g = 0; m <= last && g < 360; m = ymAdd(m, 1), g++) {
+      var v = monthValue(p, m, ov), b = m <= now ? out.soFar : out.ahead;
+      b.fee += v.fee; b.cost += v.cost; b.months++;
+    }
+    return out;
+  }
+  function period(p) { return p.end ? (p.end === p.start ? monthName(p.start) : monthName(p.start) + ' – ' + monthName(p.end)) : 'Since ' + monthName(p.start) + ', ongoing'; }
 
   /* ================= navigation ================= */
   var VIEWS = [
     { k: 'today', label: 'Today', icon: I.today },
     { k: 'bids', label: 'Bids', icon: I.bids },
     { k: 'sales', label: 'Sales', icon: I.sales },
+    { k: 'clients', label: 'Clients', icon: I.project },
+    { k: 'profit', label: 'Profit', icon: I.profit },
     { k: 'people', label: 'People', icon: I.people },
-    { k: 'todo', label: 'To-do', icon: I.todo },
-    { k: 'money', label: 'Money', icon: I.money }
+    { k: 'todo', label: 'To-do', icon: I.todo }
   ];
-  var state = { view: 'today', clientQuery: '', todoTab: 'open', moneyTab: 'waiting', bidTab: 'you', peopleTab: 'clients', netQuery: '', netFilter: 'best', netLimit: 50 };
+  var state = { view: 'today', clientQuery: '', todoTab: 'open', bidTab: 'you', clientTab: 'running', netQuery: '', netFilter: 'best', netLimit: 50, profitYear: 0, profitClient: '' };
   var saved = store('cuco-office-view');
-  if (saved === 'clients') saved = 'people';
+  if (saved === 'money') saved = 'profit';
   if (saved && VIEWS.some(function (v) { return v.k === saved; })) state.view = saved;
 
   var $main = document.getElementById('main');
@@ -545,7 +703,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   var $layer = document.getElementById('layer');
 
   function renderNav() {
-    var badges = { today: attentionCount(), bids: newBidsForYou().length, sales: followUpsDue().length, todo: tasksDue().length, money: overdueInvoices().length };
+    var badges = { today: attentionCount(), bids: newBidsForYou().length, sales: followUpsDue().length, todo: tasksDue().length };
     $nav.innerHTML = VIEWS.map(function (v) {
       var b = v.k === 'today' ? '' : (badges[v.k] ? '<span class="dot num">' + badges[v.k] + '</span>' : '');
       return '<button type="button" data-nav="' + v.k + '"' + (state.view === v.k ? ' aria-current="page"' : '') + '>' + v.icon + '<span>' + v.label + '</span>' + b + '</button>';
@@ -563,10 +721,11 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     var html = topbar();
     if (state.view === 'today') html += viewToday();
     else if (state.view === 'bids') html += viewBids();
-    else if (state.view === 'people') html += viewPeople();
+    else if (state.view === 'people') html += viewNetwork();
+    else if (state.view === 'clients') html += viewClients();
     else if (state.view === 'sales') html += viewSales();
     else if (state.view === 'todo') html += viewTodo();
-    else if (state.view === 'money') html += viewMoney();
+    else if (state.view === 'profit') html += viewProfit();
     $main.innerHTML = html;
     var s = document.getElementById('client-search') || document.getElementById('net-search');
     if (s && state.focusSearch) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); state.focusSearch = false; }
@@ -577,7 +736,8 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   function leadRow(l, withAction) {
     var stage = STAGES.find(function (s) { return s.k === l.stage; }) || STAGES[0];
     var sub = [stage.label];
-    if (Number(l.value)) sub.push(money(l.value));
+    if (Number(l.value)) sub.push(money(l.value) + (l.billing === 'Monthly' ? '/month' : ''));
+    if (leadProfit(l) !== null) sub.push(pct(num(l.value), num(l.cost)) + '% margin');
     if (l.contact) sub.push(l.contact);
     return '<div class="row tap" data-open="lead" data-id="' + esc(l.id) + '"><div class="body"><div class="title">' + esc(l.name) + '</div>' +
       '<div class="sub">' + esc(sub.join(' · ')) + '</div>' +
@@ -595,29 +755,36 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       (sub.length ? '<div class="sub">' + esc(sub.join(' · ')) + '</div>' : '') +
       (!t.done && t.due ? '<div class="meta">' + lateChip(t.due) + '</div>' : '') + '</div></div>';
   }
-  function invoiceRow(i, withAction) {
-    var status;
-    if (i.paidOn) status = '<span class="chip good">Paid ' + esc(niceDate(i.paidOn)) + '</span>';
-    else if (i.due && daysFromToday(i.due) < 0) status = lateChip(i.due);
-    else status = '<span class="chip plain">Due ' + esc(niceDate(i.due) || '—') + '</span>';
-    return '<div class="row tap" data-open="invoice" data-id="' + esc(i.id) + '"><div class="body"><div class="title num">' + money(i.amount) + '</div>' +
-      '<div class="sub">' + esc(clientName(i.clientId) || 'No client') + (i.number ? ' · #' + esc(i.number) : '') + '</div>' +
-      '<div class="meta">' + status + '</div></div>' +
-      '<div class="right">' + (withAction && !i.paidOn ? '<button class="btn good" type="button" data-act="paid" data-id="' + esc(i.id) + '">Paid</button>' : '') + '</div></div>';
+  // v = the project's numbers for the year shown (optional); without it, its usual month
+  function projectRow(p, v, withClient) {
+    var fee = v ? v.fee : num(p.fee), cost = v ? v.cost : num(p.cost);
+    var title = withClient ? (clientName(p.clientId) || 'No client') + ' · ' + (p.name || p.service) : (p.name || p.service || 'Project');
+    return '<div class="row tap" data-open="project" data-id="' + esc(p.id) + '"><div class="body"><div class="title">' + esc(title) + '</div>' +
+      '<div class="sub">' + esc([p.service, period(p)].filter(Boolean).join(' · ')) + '</div></div>' +
+      '<div class="right money-r"><div><div class="title num">' + money(fee - cost) + '</div>' + marginChip(fee, cost) + '</div></div></div>';
+  }
+  function stat(label, value, cls, foot) {
+    return '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="label">' + label + '</div><div class="value num">' + value + '</div>' + (foot ? '<div class="foot">' + foot + '</div>' : '') + '</div>';
   }
   function empty(title, text) { return '<div class="empty"><strong>' + esc(title) + '</strong>' + esc(text) + '</div>'; }
 
   /* ================= views ================= */
   function viewToday() {
-    var fu = followUpsDue(), td = tasksDue(), od = overdueInvoices();
-    var n = fu.length + td.length + od.length;
-    var waiting = sum(unpaid(), 'amount');
+    var fu = followUpsDue(), td = tasksDue();
+    var n = fu.length + td.length;
+    var tm = monthTotals(thisMonth());
     var html = '<div class="hello"><h1>' + greeting() + '</h1><p>' +
       (n ? '<span class="attn">' + n + (n === 1 ? ' thing needs' : ' things need') + ' you today.</span> Start at the top.' : 'Nothing urgent today. Nice work.') + '</p></div>';
     html += '<div class="stats">' +
-      '<div class="stat good"><div class="label">Money in this month</div><div class="value num">' + money(sum(paidThisMonth(), 'amount')) + '</div></div>' +
-      '<div class="stat' + (od.length ? ' warn' : '') + '"><div class="label">Waiting to be paid</div><div class="value num">' + money(waiting) + '</div></div>' +
-      '<div class="stat"><div class="label">Possible new sales</div><div class="value num">' + money(sum(openLeads(), 'value')) + '</div></div></div>';
+      stat('Billed this month', money(tm.fee), '', tm.n + ' project' + (tm.n === 1 ? '' : 's')) +
+      stat('Profit this month', money(tm.fee - tm.cost), tm.fee - tm.cost < 0 ? 'bad' : 'good', tm.fee ? pct(tm.fee, tm.cost) + '% margin' : '') +
+      stat('Possible new sales', money(sum(openLeads(), 'value')), '', openLeads().length + ' in Sales') + '</div>';
+    var cm = thisMonth(), cn = projectsIn(cm).length;
+    if (cn && !monthCheck(cm)) {
+      html += '<div class="card" style="border-color:var(--accent)"><h3>Check ' + MONTH_LONG[+cm.slice(5, 7) - 1] + '’s numbers</h3>' +
+        '<p style="margin:0 0 12px;color:var(--muted)">' + cn + ' project' + (cn === 1 ? ' runs' : 's run') + ' this month. Confirm the amounts or change only what’s different. About 2 minutes.</p>' +
+        '<button class="btn primary" type="button" data-act="check-month" data-month="' + cm + '">Start the check</button></div>';
+    }
 
     html += '<section class="section"><div class="section-head"><h2>Follow up with</h2><span class="hint">Tap Done after you call or email</span></div>';
     html += fu.length ? '<div class="list">' + fu.map(function (l) { return leadRow(l, true); }).join('') + '</div>' : empty('No one to chase today', 'Add a new possible client with the Add button.');
@@ -632,18 +799,9 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     html += '<section class="section"><div class="section-head"><h2>To do today</h2><span class="hint">Tick the box when done</span></div>';
     html += td.length ? '<div class="list">' + td.map(taskRow).join('') + '</div>' : empty('All clear', 'Nothing due today.');
     html += '</section>';
-
-    html += '<section class="section"><div class="section-head"><h2>Late payments</h2><span class="hint">Tap Paid when the money arrives</span></div>';
-    html += od.length ? '<div class="list">' + od.map(function (i) { return invoiceRow(i, true); }).join('') + '</div>' : empty('Everyone has paid on time', 'Late invoices will show up here.');
-    html += '</section>';
     return html;
   }
 
-  function viewPeople() {
-    var tabs = [['clients', 'Clients'], ['network', 'LinkedIn network']];
-    var html = '<div class="tabs" role="group" style="margin-bottom:18px">' + tabs.map(function (t) { return '<button type="button" data-people-tab="' + t[0] + '" aria-pressed="' + (state.peopleTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-    return html + (state.peopleTab === 'network' ? viewNetwork() : viewClients());
-  }
 
   /* ---------- Bids ---------- */
   function bidChips(b) {
@@ -827,7 +985,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       var total = rows.length, added = 0, skipped = 0, i = 0;
       function next() {
         if (i >= rows.length) {
-          return Backend.loadNetwork().then(function (r) { NET = r || []; closeSheet(); state.view = 'people'; state.peopleTab = 'network'; render(); toast(added.toLocaleString('en-US') + ' people imported' + (skipped ? ' (' + skipped + ' already there)' : '')); });
+          return Backend.loadNetwork().then(function (r) { NET = r || []; closeSheet(); state.view = 'people'; render(); toast(added.toLocaleString('en-US') + ' people imported' + (skipped ? ' (' + skipped + ' already there)' : '')); });
         }
         var chunk = rows.slice(i, i + 1000); i += chunk.length;
         msg.textContent = 'Importing… ' + Math.min(i, total).toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US');
@@ -839,27 +997,44 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   }
 
   function viewClients() {
-    var q = state.clientQuery.trim().toLowerCase();
-    var list = DB.clients.slice().sort(function (a, b) {
-      var o = CLIENT_STATUS.indexOf(a.status) - CLIENT_STATUS.indexOf(b.status);
-      return o || a.name.localeCompare(b.name);
-    }).filter(function (c) { return !q || [c.name, c.contact, c.email, c.phone].join(' ').toLowerCase().indexOf(q) >= 0; });
-    var html = '<div class="hello"><h1>Clients</h1><p>' + DB.clients.filter(function (c) { return c.status === 'Active'; }).length + ' active right now.</p></div>';
-    html += '<input class="search" id="client-search" type="search" placeholder="Search by name, email or phone" value="' + esc(state.clientQuery) + '" autocomplete="off">';
-    if (!list.length) html += empty(q ? 'No match' : 'No clients yet', q ? 'Try a different name.' : 'Tap Add → New client.');
-    html += '<div class="list">' + list.map(function (c) {
-      var owed = sum(unpaid().filter(function (i) { return i.clientId === c.id; }), 'amount');
-      var chip = c.status === 'Active' ? 'good' : c.status === 'Paused' ? 'warn' : 'plain';
+    var q = state.clientQuery.trim().toLowerCase(), tab = state.clientTab || 'running', yr = profitYear(thisYear()).byClient;
+    var all = DB.clients.filter(function (c) { return !isOwnClient(c); }).map(function (c) { return { c: c, a: accountInfo(c), v: yr[c.id] || { fee: 0, cost: 0 } }; });
+    var counts = { running: 0, all: all.length, past: 0 };
+    all.forEach(function (x) { if (x.a.status === 'Active') counts.running++; else counts.past++; });
+    var list = all.filter(function (x) {
+      if (tab === 'running' && x.a.status !== 'Active') return false;
+      if (tab === 'past' && x.a.status === 'Active') return false;
+      if (!q) return true;
+      var hay = [x.c.name, x.c.contact, x.c.email, x.c.phone].concat(x.a.projects.map(function (p) { return p.name + ' ' + p.service; })).join(' ');
+      return normName(hay).indexOf(normName(q)) >= 0;
+    }).sort(function (a, b) { return (b.v.fee - a.v.fee) || a.c.name.localeCompare(b.c.name); });
+    var billed = all.reduce(function (s, x) { return s + x.v.fee; }, 0);
+    var html = '<div class="hello"><h1>Clients</h1><p>' + counts.running + ' with work running this month · <span class="num">' + money(billed) + '</span> billed in ' + thisYear() + '.</p></div>';
+    html += '<div class="controls"><div class="tabs" role="group" aria-label="Which clients">' + [['running', 'Working now'], ['past', 'No work now'], ['all', 'All']].map(function (t) {
+      return '<button type="button" data-client-tab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + ' <span class="num" style="opacity:.6">' + counts[t[0]] + '</span></button>';
+    }).join('') + '</div></div>';
+    html += '<input class="search" id="client-search" type="search" placeholder="Search a client, contact or project" value="' + esc(state.clientQuery) + '" autocomplete="off">';
+    if (!list.length) html += empty(q ? 'No match' : 'No clients here', q ? 'Try a different name.' : 'Tap Add → Client project.');
+    html += '<div class="list">' + list.map(function (x) {
+      var c = x.c, a = x.a, sub;
+      if (a.running.length) sub = a.running.length + (a.running.length === 1 ? ' project running' : ' projects running') + (a.services.length ? ' · ' + a.services.join(', ') : '');
+      else if (a.projects.length) sub = 'Last work ' + monthName(a.last) + ' · ' + a.projects.length + (a.projects.length === 1 ? ' project' : ' projects');
+      else sub = [c.contact, c.service].filter(Boolean).join(' · ') || 'No projects yet';
+      var chip = a.status === 'Active' ? 'good' : a.status === 'Paused' ? 'warn' : 'plain';
       return '<div class="row tap" data-open="client" data-id="' + esc(c.id) + '"><div class="body"><div class="title">' + esc(c.name) + '</div>' +
-        '<div class="sub">' + esc([c.contact, c.service].filter(Boolean).join(' · ')) + '</div></div><div class="right">' +
-        (owed ? '<span class="chip warn num">Owes ' + money(owed) + '</span>' : '') + '<span class="chip ' + chip + '">' + esc(c.status || 'Active') + '</span></div></div>';
+        '<div class="sub">' + esc(sub) + '</div></div><div class="right money-r"><div>' +
+        (x.v.fee || x.v.cost ? '<div class="title num">' + money(x.v.fee) + '</div>' + marginChip(x.v.fee, x.v.cost) : '<span class="chip ' + chip + '">' + esc(a.status) + '</span>') + '</div></div></div>';
     }).join('') + '</div>';
+    var own = DB.clients.filter(isOwnClient);
+    if (own.length && tab === 'all' && !q) html += '<p class="help" style="margin:14px 0 0">Not a client: ' + own.map(function (c) { return '<button class="btn quiet" type="button" data-open="client" data-id="' + esc(c.id) + '">' + esc(c.name) + '</button>'; }).join(' ') + ' (CuCo’s own costs)</p>';
     return html;
   }
 
   function viewSales() {
     var open = openLeads();
-    var html = '<div class="hello"><h1>Sales</h1><p>' + open.length + ' possible clients worth <strong class="num">' + money(sum(open, 'value')) + '</strong>.</p></div>';
+    var pp = open.reduce(function (s, l) { var p = leadProfit(l); return p === null ? s : s + p; }, 0), priced = open.filter(function (l) { return leadProfit(l) !== null; }).length;
+    var html = '<div class="hello"><h1>Sales</h1><p>' + open.length + ' possible clients worth <strong class="num">' + money(sum(open, 'value')) + '</strong>' +
+      (priced ? ', about <strong class="num">' + money(pp) + '</strong> profit after the team (' + priced + ' with a team cost)' : '') + '.</p></div>';
     STAGES.forEach(function (s) {
       var list = DB.leads.filter(function (l) { return (l.stage || 'new') === s.k; }).sort(byField('nextFollowUp'));
       if ((s.k === 'won' || s.k === 'lost') && !list.length) return;
@@ -895,20 +1070,105 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     return html + (any ? '' : empty('Nothing to do', 'Tap Add → To-do.'));
   }
 
-  function viewMoney() {
-    var tabs = [['waiting', 'Waiting'], ['late', 'Late'], ['paid', 'Paid']];
-    var y = String(new Date().getFullYear());
-    var yearIn = sum(DB.invoices.filter(function (i) { return i.paidOn && i.paidOn.slice(0, 4) === y; }), 'amount');
-    var html = '<div class="hello"><h1>Money</h1><p>What clients have paid and what they still owe.</p></div>';
-    html += '<div class="stats">' +
-      '<div class="stat good"><div class="label">In this month</div><div class="value num">' + money(sum(paidThisMonth(), 'amount')) + '</div></div>' +
-      '<div class="stat"><div class="label">In this year</div><div class="value num">' + money(yearIn) + '</div></div>' +
-      '<div class="stat' + (overdueInvoices().length ? ' warn' : '') + '"><div class="label">Still owed</div><div class="value num">' + money(sum(unpaid(), 'amount')) + '</div></div></div>';
-    html += '<div class="tabs" role="group">' + tabs.map(function (t) { return '<button type="button" data-money-tab="' + t[0] + '" aria-pressed="' + (state.moneyTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-    var list = state.moneyTab === 'paid' ? DB.invoices.filter(function (i) { return i.paidOn; }).sort(byField('paidOn')).reverse()
-      : state.moneyTab === 'late' ? overdueInvoices() : unpaid().sort(byField('due'));
-    html += list.length ? '<div class="list">' + list.map(function (i) { return invoiceRow(i, true); }).join('') + '</div>'
-      : empty('Nothing here', state.moneyTab === 'paid' ? 'Paid invoices show up here.' : 'No unpaid invoices. Add one with the Add button.');
+  function barsHtml(months) {
+    var max = Math.max.apply(null, months.map(function (b) { return Math.max(b.fee, b.cost); }).concat([1]));
+    var now = thisMonth();
+    return '<div class="scale">Tallest bar: <strong class="num">' + money(max) + '</strong></div><div class="bars" role="img" aria-label="Billed and team cost for each month">' + months.map(function (b, i) {
+      var tip = monthName(b.m) + (b.forecast ? ' (forecast)' : '') + ': billed ' + money(b.fee) + ', team ' + money(b.cost) + ', profit ' + money(b.fee - b.cost);
+      return '<div class="bcol' + (b.forecast ? ' fc' : '') + (b.m === now ? ' now' : '') + '" title="' + esc(tip) + '"><div class="bpair">' +
+        '<span class="b fee" style="height:' + (b.fee / max * 100).toFixed(1) + '%"></span><span class="b cost" style="height:' + (b.cost / max * 100).toFixed(1) + '%"></span></div>' +
+        '<div class="blabel">' + MONTH_SHORT[i] + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function monthTable(months) {
+    var tf = { fee: 0, cost: 0 };
+    var body = months.map(function (b) {
+      tf.fee += b.fee; tf.cost += b.cost;
+      return '<tr' + (b.forecast ? ' class="fc"' : '') + '><td>' + monthName(b.m) + (b.forecast ? ' <span class="chip plain">forecast</span>' : monthCheck(b.m) ? ' <span class="chip good">checked</span>' : '') + '</td><td class="num">' + money(b.fee) + '</td><td class="num">' + money(b.cost) +
+        '</td><td class="num">' + money(b.fee - b.cost) + '</td><td class="num">' + (b.fee ? pct(b.fee, b.cost) + '%' : '–') + '</td></tr>';
+    }).join('');
+    return '<div class="scroll-x"><table class="mtable"><thead><tr><th>Month</th><th>Billed</th><th>Team</th><th>Profit</th><th>Margin</th></tr></thead><tbody>' + body +
+      '</tbody><tfoot><tr><td>Year</td><td class="num">' + money(tf.fee) + '</td><td class="num">' + money(tf.cost) + '</td><td class="num">' + money(tf.fee - tf.cost) + '</td><td class="num">' + (tf.fee ? pct(tf.fee, tf.cost) + '%' : '–') + '</td></tr></tfoot></table></div>';
+  }
+
+  function viewProfit() {
+    var years = projectYears(), now = thisYear();
+    if (years.indexOf(state.profitYear) < 0) state.profitYear = now;
+    var Y = state.profitYear;
+    var cid = state.profitClient && byId('clients', state.profitClient) ? state.profitClient : '';
+    var d = profitYear(Y, cid), t = d.total, profit = t.fee - t.cost;
+    var withProjects = DB.clients.filter(function (c) { return DB.projects.some(function (p) { return p.clientId === c.id; }); }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+    var html = '<div class="hello"><h1>' + (cid ? esc(clientName(cid)) : 'Profit') + '</h1><p>' + (cid ? 'What this client brings in after paying the team.' : 'What each client brings in after paying the team.') + '</p></div>';
+    html += '<div class="controls"><div class="tabs" role="group" aria-label="Year">' + years.map(function (y) {
+      return '<button type="button" data-profit-year="' + y + '" aria-pressed="' + (y === Y) + '">' + y + (y > now ? ' (forecast)' : '') + '</button>';
+    }).join('') + '</div><select id="profit-client" aria-label="Show one client"><option value="">All clients</option>' + withProjects.map(function (c) {
+      return '<option value="' + esc(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('') + '</select></div>';
+    if (cid) html += '<div class="filter-on"><span>Showing one client</span><button class="btn quiet" type="button" data-profit-client="">Show all clients</button></div>';
+
+    if (!DB.projects.length) {
+      return html + empty('No projects yet', 'Add a client project, or bring in your monthly Excel.') +
+        '<div class="big-actions" style="margin-top:14px"><button class="btn primary" type="button" data-new="project">+ Client project</button><button class="btn quiet" type="button" data-act="import-profit">Import from Excel</button></div>';
+    }
+
+    var m = t.fee ? pct(t.fee, t.cost) : 0;
+    // compared with the year before, when there is one (only once history has been imported)
+    var lt = profitYear(Y - 1, cid).total, lp = lt.fee - lt.cost;
+    function vs(now, before, costLike) { // costLike: going up is bad news
+      if (!lt.fee || !before) return '';
+      var ch = Math.round((now - before) / Math.abs(before) * 100);
+      return '<span style="color:var(' + ((ch >= 0) !== !!costLike ? '--good' : '--bad') + ')">' + (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch) + '%</span> vs ' + (Y - 1);
+    }
+    html += '<div class="stats four">' + stat('Billed', money(t.fee), '', vs(t.fee, lt.fee) || Y + (t.fc ? ', incl. forecast' : '')) + stat('Team cost', money(t.cost), '', vs(t.cost, lt.cost, true) || 'Paid to the team') +
+      stat('Profit', money(profit), profit < 0 ? 'bad' : 'good', vs(profit, lp) || 'Billed minus team') +
+      stat('Margin', m + '%', m < 20 ? 'warn' : '', lt.fee ? pct(lt.fee, lt.cost) + '% in ' + (Y - 1) : 'Kept from each $1') + '</div>';
+    if (t.fc) html += '<p class="calc" style="margin:-8px 0 18px"><strong>' + t.fc + ' month' + (t.fc === 1 ? ' is a forecast' : 's are a forecast') + '.</strong> Ongoing projects carry on at their usual monthly numbers until you change or end them.</p>';
+
+    if (!cid && d.own.projects.length) {
+      var net = profit + d.own.fee - d.own.cost;
+      html += '<div class="card"><h3>CuCo’s own costs</h3><p class="help" style="margin:0 0 8px">Rent, tools and CuCo’s own hosting. Not a client, so they’re kept out of the figures above.</p>' +
+        d.own.projects.map(function (p) { var v = d.byProject[p.id]; return kv(esc(p.name), '<span class="num">' + money(v.fee - v.cost) + '</span>'); }).join('') +
+        kv('<strong>Profit after own costs</strong>', '<strong class="num" style="color:var(' + (net < 0 ? '--bad' : '--good') + ')">' + money(net) + '</strong>') + '</div>';
+    }
+    html += '<div class="card"><h3>Month by month</h3>' + barsHtml(d.months) +
+      '<div class="legend"><span><i style="background:var(--accent)"></i>Billed</span><span><i style="background:var(--muted)"></i>Team cost</span>' + (t.fc ? '<span><i style="background:var(--accent);opacity:.4"></i>Forecast</span>' : '') + '</div>' +
+      '<details class="more-box"><summary>See the numbers</summary>' + monthTable(d.months) + '</details></div>';
+
+    var svc = Object.keys(d.byService).map(function (k) { return [k, d.byService[k]]; }).sort(function (a, b) { return b[1].fee - a[1].fee; });
+    if (svc.length) {
+      html += '<div class="card"><h3>By service</h3>' + svc.map(function (x) {
+        var share = t.fee ? Math.max(0, Math.round(x[1].fee / t.fee * 100)) : 0;
+        return '<div class="bar-row"><div class="top"><span>' + esc(x[0]) + ' <span style="color:var(--muted)" class="num">· ' + share + '% of billing</span></span><span class="num">' + money(x[1].fee) + ' ' + marginChip(x[1].fee, x[1].cost) + '</span></div>' +
+          '<div class="track"><div class="fill" style="width:' + share + '%"></div></div></div>';
+      }).join('') + '</div>';
+    }
+
+    if (!cid) {
+      var rows = Object.keys(d.byClient).map(function (k) { return { id: k, v: d.byClient[k] }; }).sort(function (a, b) { return (b.v.fee - b.v.cost) - (a.v.fee - a.v.cost); });
+      html += '<section class="section"><div class="section-head"><h2>Clients in ' + Y + '</h2><span class="hint">Most profitable first. Tap a client for their own dashboard.</span></div>';
+      html += rows.length ? '<div class="list">' + rows.map(function (r) {
+        var c = byId('clients', r.id);
+        return '<div class="row tap" data-profit-client="' + esc(r.id) + '"><div class="body"><div class="title">' + esc(c ? c.name : 'No client') + '</div>' +
+          '<div class="sub num">Billed ' + money(r.v.fee) + ' · team ' + money(r.v.cost) + '</div></div><div class="right money-r"><div><div class="title num">' + money(r.v.fee - r.v.cost) + '</div>' + marginChip(r.v.fee, r.v.cost) + '</div></div></div>';
+      }).join('') + '</div>' : empty('Nothing in ' + Y, 'No project runs in this year.');
+      html += '</section>';
+      var low = DB.projects.filter(function (p) { var v = d.byProject[p.id]; return v && !isOwnCost(p) && v.fee + v.cost > 0 && pct(v.fee, v.cost) < 20; })
+        .sort(function (a, b) { return pct(d.byProject[a.id].fee, d.byProject[a.id].cost) - pct(d.byProject[b.id].fee, d.byProject[b.id].cost); }).slice(0, 6);
+      if (low.length) {
+        html += '<section class="section"><div class="section-head"><h2>Worth a look</h2><span class="hint">Projects keeping less than 20% after paying the team</span></div><div class="list">' +
+          low.map(function (p) { return projectRow(p, d.byProject[p.id], true); }).join('') + '</div></section>';
+      }
+    } else {
+      var ps = DB.projects.filter(function (p) { return p.clientId === cid; }).sort(function (a, b) { return String(b.start).localeCompare(String(a.start)); });
+      var lf = { fee: 0, cost: 0 };
+      ps.forEach(function (p) { var l = projectLife(p); lf.fee += l.soFar.fee; lf.cost += l.soFar.cost; });
+      html += '<div class="card">' + kv('Brought in so far (all years)', '<span class="num">' + money(lf.fee) + '</span>') + kv('Profit so far (all years)', '<span class="num">' + money(lf.fee - lf.cost) + '</span> ' + marginChip(lf.fee, lf.cost)) + '</div>';
+      html += '<section class="section"><div class="section-head"><h2>Projects</h2><button class="btn" type="button" data-new="project" data-client="' + esc(cid) + '">+ Project</button>' +
+        '<span class="hint">Numbers for ' + Y + '. Tap a project to change a month or end it.</span></div><div class="list">' +
+        ps.map(function (p) { return projectRow(p, d.byProject[p.id] || { fee: 0, cost: 0 }); }).join('') + '</div></section>';
+    }
+    html += '<div class="big-actions"><button class="btn primary" type="button" data-new="project"' + (cid ? ' data-client="' + esc(cid) + '"' : '') + '>+ Client project</button><button class="btn quiet" type="button" data-act="import-profit">Import from Excel</button></div>';
     return html;
   }
 
@@ -918,7 +1178,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     var first = $layer.querySelector('input:not([type=hidden]), select, textarea');
     if (first && window.matchMedia('(min-width: 700px)').matches) first.focus();
   }
-  function closeSheet() { $layer.innerHTML = ''; state.openSheet = null; }
+  function closeSheet() { $layer.innerHTML = ''; state.openSheet = null; state.monthBack = ''; }
   function sheetHead(title, sub) {
     return '<div class="sheet-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
       '<button class="icon-btn" type="button" data-act="close" aria-label="Close">' + I.close + '</button></div>';
@@ -929,7 +1189,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       tile('lead', I.lead, 'Possible client', 'Someone who might hire you') +
       tile('client', I.clients, 'New client', 'They said yes') +
       tile('task', I.todo, 'To-do', 'Something to remember') +
-      tile('invoice', I.invoice, 'Invoice', 'Money a client owes') +
+      tile('project', I.project, 'Client project', 'Monthly fee and team cost') +
       tile('bid', I.bids, 'Government bid', 'An opportunity you found') + '</div>');
     function tile(k, icon, t, s) { return '<button class="add-tile" type="button" data-new="' + k + '">' + icon + '<strong>' + t + '</strong><span>' + s + '</span></button>'; }
   }
@@ -942,18 +1202,20 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       { k: 'email', label: 'Email', type: 'email' },
       { k: 'phone', label: 'Phone', type: 'tel' },
       { k: 'service', label: 'What do they need?', type: 'select', options: SERVICES },
-      { k: 'value', label: 'Roughly how much could it be worth?', help: 'In dollars. A guess is fine.', type: 'number' },
+      { k: 'value', label: 'Price you quoted ($)', help: 'Per month if it’s a monthly service. A guess is fine.', type: 'number' },
+      { k: 'cost', label: 'What the team would cost ($)', help: 'Same period as the price. Leave empty if you don’t know yet.', type: 'number' },
+      { k: 'billing', label: 'Is it monthly or one-off?', type: 'select', options: ['Monthly', 'One-off'], noBlank: true },
       { k: 'source', label: 'How did they find you?', type: 'select', options: SOURCES },
       { k: 'nextFollowUp', label: 'When should you follow up?', type: 'date', quick: [['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]] },
       { k: 'notes', label: 'Notes', type: 'textarea' }
-    ], defaults: function () { return { stage: 'new', nextFollowUp: addDays(today(), 2) }; } },
+    ], defaults: function () { return { stage: 'new', billing: 'Monthly', nextFollowUp: addDays(today(), 2) }; } },
     client: { title: 'Client', fields: [
       { k: 'name', label: 'Company name', req: true },
       { k: 'contact', label: 'Contact person' },
       { k: 'email', label: 'Email', type: 'email' },
       { k: 'phone', label: 'Phone', type: 'tel' },
       { k: 'service', label: 'Main service', type: 'select', options: SERVICES },
-      { k: 'status', label: 'Status', type: 'select', options: CLIENT_STATUS, noBlank: true },
+      { k: 'status', label: 'Status', help: 'Clients with projects update this by themselves', type: 'select', options: CLIENT_STATUS, noBlank: true },
       { k: 'notes', label: 'Notes', type: 'textarea' }
     ], defaults: function () { return { status: 'Active' }; } },
     task: { title: 'To-do', fields: [
@@ -961,15 +1223,18 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       { k: 'due', label: 'When?', type: 'date', quick: [['Today', 0], ['Tomorrow', 1], ['Next week', 7]] },
       { k: 'clientId', label: 'For which client?', help: 'Optional', type: 'client' }
     ], defaults: function () { return { due: today() }; } },
-    invoice: { title: 'Invoice', fields: [
-      { k: 'clientId', label: 'Client', type: 'client', req: true },
-      { k: 'amount', label: 'Amount ($)', type: 'number', req: true },
-      { k: 'number', label: 'Invoice number', help: 'Optional' },
-      { k: 'issued', label: 'Sent on', type: 'date' },
-      { k: 'due', label: 'Due on', type: 'date', quick: [['In 15 days', 15], ['In 30 days', 30]] },
-      { k: 'paidOn', label: 'Paid on', help: 'Leave empty until the money arrives', type: 'date' },
+    project: { title: 'Client project', fields: [
+      { k: 'clientId', label: 'Client', type: 'client', help: 'Choose from your clients' },
+      { k: 'newClient', label: '…or a new client', help: 'Only if they are not in the list' },
+      { k: 'name', label: 'Project', help: 'e.g. Social media, New website, Event', req: true },
+      { k: 'service', label: 'Type of service', type: 'select', options: PROFIT_SERVICES, noBlank: true },
+      { k: 'fee', label: 'You bill each month ($)', type: 'number', req: true },
+      { k: 'cost', label: 'You pay the team each month ($)', help: 'Direct cost of this project only', type: 'number' },
+      { k: 'start', label: 'First month', type: 'month', req: true },
+      { k: 'end', label: 'Last month', help: 'Empty = it keeps going. Same as the first month for a one-off job.', type: 'month' },
+      { k: 'team', label: 'Who works on it', help: 'Optional, e.g. Raquel, Jessica' },
       { k: 'notes', label: 'Notes', type: 'textarea' }
-    ], defaults: function () { return { issued: today(), due: addDays(today(), 30) }; } }
+    ], calc: true, defaults: function () { return { start: thisMonth(), service: PROFIT_SERVICES[0] }; } }
   };
   FORMS.bid = { title: 'Government bid', fields: [
       { k: 'title', label: 'What is the bid?', help: 'Its title', req: true },
@@ -979,7 +1244,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       { k: 'ref', label: 'Bid number', help: 'Optional' },
       { k: 'description', label: 'Short summary', type: 'textarea' }
     ], defaults: function () { return { source: 'Added by hand', status: 'new', key: 'manual|' + nid(), posted: today() }; } };
-  var TYPE_OF = { lead: 'leads', client: 'clients', task: 'tasks', invoice: 'invoices', bid: 'bids' };
+  var TYPE_OF = { lead: 'leads', client: 'clients', task: 'tasks', project: 'projects', bid: 'bids' };
 
   function showForm(kind, rec, preset) {
     var f = FORMS[kind];
@@ -998,11 +1263,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       } else if (fd.type === 'textarea') {
         html += '<textarea id="' + id + '" name="' + fd.k + '">' + esc(v) + '</textarea>';
       } else {
-        html += '<input id="' + id + '" name="' + fd.k + '" type="' + (fd.type || 'text') + '"' + (fd.type === 'number' ? ' inputmode="decimal" min="0" step="any"' : '') + ' value="' + esc(v) + '" autocomplete="off">';
+        html += '<input id="' + id + '" name="' + fd.k + '" type="' + (fd.type || 'text') + '"' + (fd.type === 'number' ? ' inputmode="decimal" min="0" step="any"' : '') + (fd.type === 'month' ? ' placeholder="YYYY-MM"' : '') + ' value="' + esc(v) + '" autocomplete="off">';
       }
       if (fd.quick) html += '<div class="quick">' + fd.quick.map(function (q) { return '<button type="button" data-quick="' + id + '" data-days="' + q[1] + '">' + q[0] + '</button>'; }).join('') + '</div>';
       html += '</div>';
     });
+    if (f.calc) html += '<div class="calc" data-calc></div>';
     html += '<div class="err" style="color:var(--bad)" data-err></div>';
     html += '<div class="form-actions"><button class="btn quiet" type="button" data-act="close">Cancel</button><button class="btn primary" type="submit">Save</button></div>';
     html += '</form>';
@@ -1010,6 +1276,20 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     var form = $layer.querySelector('form');
     form._rec = rec || null;
     form._base = data;
+    updateCalc(form);
+  }
+  // live "what this means" line under the fee and cost boxes
+  function updateCalc(form) {
+    var box = form && form.querySelector('[data-calc]');
+    if (!box) return;
+    var fee = num(form.elements.fee.value), cost = num(form.elements.cost.value);
+    var txt = 'Profit <strong class="num">' + money(fee - cost) + '</strong> a month · <strong class="num">' + (fee ? pct(fee, cost) : 0) + '%</strong> margin';
+    var st = form.elements.start && form.elements.start.value, en = form.elements.end && form.elements.end.value;
+    if (validYm(st) && validYm(en) && en >= st) {
+      var n = (+en.slice(0, 4) - +st.slice(0, 4)) * 12 + (+en.slice(5, 7) - +st.slice(5, 7)) + 1;
+      txt += '<br>Whole project (' + n + ' month' + (n === 1 ? '' : 's') + '): billed <strong class="num">' + money(fee * n) + '</strong>, profit <strong class="num">' + money((fee - cost) * n) + '</strong>';
+    } else if (form.elements.start) txt += '<br>Ongoing: it carries on every month until you set a last month.';
+    box.innerHTML = txt;
   }
 
   function submitForm(form) {
@@ -1023,26 +1303,40 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       rec[fd.k] = v;
       if (fd.req && !v) missing.push(fd.label.replace(/\?$/, ''));
     });
+    var newClient = '';
+    if (kind === 'project') {
+      newClient = (rec.newClient || '').trim(); delete rec.newClient;
+      if (!rec.clientId && !newClient) missing.unshift('Client');
+      if (!missing.length && rec.end && rec.end < rec.start) { form.querySelector('[data-err]').textContent = 'The last month is before the first month.'; return; }
+      if (!missing.length && (!validYm(rec.start) || (rec.end && !validYm(rec.end)))) { form.querySelector('[data-err]').textContent = 'Write months like 2027-01.'; return; }
+    }
     if (missing.length) { form.querySelector('[data-err]').textContent = 'Please fill in: ' + missing.join(', ') + '.'; return; }
     closeSheet();
+    if (newClient) {
+      var ex = clientByName(newClient);
+      if (ex) rec.clientId = ex.id;
+      else { var nc = { name: newClient, contact: '', email: '', phone: '', service: '', status: 'Active', notes: '' }; save('clients', nc); rec.clientId = nc.id; }
+    }
+    if (kind === 'project') state.openSheet = null;
     save(TYPE_OF[kind], rec, form._rec ? 'Saved' : 'Added');
   }
 
   /* ---- detail: client ---- */
   function showClient(id) {
     var c = byId('clients', id); if (!c) return closeSheet();
-    var inv = DB.invoices.filter(function (i) { return i.clientId === id; }).sort(byField('issued')).reverse();
     var tasks = DB.tasks.filter(function (t) { return t.clientId === id && !t.done; }).sort(byField('due'));
-    var billed = sum(inv, 'amount'), owed = sum(inv.filter(function (i) { return !i.paidOn; }), 'amount');
-    var html = sheetHead(c.name, esc([c.status, c.service].filter(Boolean).join(' · ')));
+    var Y = thisYear(), pd = profitYear(Y, id), pt = pd.total;
+    var projs = DB.projects.filter(function (p) { return p.clientId === id; }).sort(function (a, b) { return String(b.start).localeCompare(String(a.start)); });
+    var ai = accountInfo(c);
+    var html = sheetHead(c.name, esc([ai.status, ai.services.join(', ') || c.service, ai.first ? 'Client since ' + monthName(ai.first) : ''].filter(Boolean).join(' · ')));
     html += '<div class="card">' + kv('Contact', esc(c.contact) || '—') + kv('Email', c.email ? esc(c.email) + copyBtn(c.email) : '—') + kv('Phone', c.phone ? esc(c.phone) + copyBtn(c.phone) : '—') + '</div>';
-    html += '<div class="stats"><div class="stat"><div class="label">Billed</div><div class="value num">' + money(billed) + '</div></div>' +
-      '<div class="stat good"><div class="label">Paid</div><div class="value num">' + money(billed - owed) + '</div></div>' +
-      '<div class="stat' + (owed ? ' warn' : '') + '"><div class="label">Owes</div><div class="value num">' + money(owed) + '</div></div></div>';
+    html += '<div class="stats">' + stat('Billed ' + Y, money(pt.fee), '', pt.fc ? 'incl. forecast' : '') + stat('Profit ' + Y, money(pt.fee - pt.cost), pt.fee - pt.cost < 0 ? 'bad' : 'good', pt.fee ? pct(pt.fee, pt.cost) + '% margin' : '') +
+      stat('Projects', String(projs.length), '', projs.filter(function (p) { return !p.end || p.end >= thisMonth(); }).length + ' running') + '</div>';
+    html += '<div class="section"><div class="section-head"><h2>Projects</h2><button class="btn" type="button" data-new="project" data-client="' + esc(id) + '">+ Project</button></div>' +
+      (projs.length ? '<div class="list">' + projs.map(function (p) { return projectRow(p, pd.byProject[p.id]); }).join('') + '</div>' +
+        '<p style="margin:10px 0 0"><button class="btn quiet" type="button" data-profit-client="' + esc(id) + '">Open this client\'s dashboard</button></p>' : empty('No projects yet', 'Add one to see what this client brings in.')) + '</div>';
     html += '<div class="section"><div class="section-head"><h2>To-dos</h2><button class="btn" type="button" data-new="task" data-client="' + esc(id) + '">+ To-do</button></div>' +
       (tasks.length ? '<div class="list">' + tasks.map(taskRow).join('') + '</div>' : empty('Nothing open', '')) + '</div>';
-    html += '<div class="section"><div class="section-head"><h2>Invoices</h2><button class="btn" type="button" data-new="invoice" data-client="' + esc(id) + '">+ Invoice</button></div>' +
-      (inv.length ? '<div class="list">' + inv.map(function (i) { return invoiceRow(i, true); }).join('') + '</div>' : empty('No invoices yet', '')) + '</div>';
     html += notesBlock('clients', id, c.notes);
     html += '<div class="form-actions"><button class="btn quiet" type="button" data-edit="client" data-id="' + esc(id) + '">Edit details</button>' + deleteBtn('clients', id, 'client') + '</div>';
     openSheet(html);
@@ -1056,7 +1350,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     html += '<div class="card"><h3>Where are we?</h3><div class="stepper">' + STAGES.map(function (s) {
       return '<button type="button" class="' + s.k + '" data-stage="' + s.k + '" data-id="' + esc(id) + '" aria-pressed="' + (l.stage === s.k) + '">' + esc(s.label) + '</button>';
     }).join('') + '</div>' +
-      (l.stage === 'won' && !DB.clients.some(function (c) { return c.name === l.name; }) ? '<p style="margin:14px 0 0"><button class="btn good big" type="button" data-act="make-client" data-id="' + esc(id) + '">They said yes! Add as a client</button></p>' : '') + '</div>';
+      (l.stage === 'won' && !(clientByName(l.name) && DB.projects.some(function (p) { return p.clientId === clientByName(l.name).id; })) ? '<p style="margin:14px 0 0"><button class="btn good big" type="button" data-act="make-client" data-id="' + esc(id) + '">They said yes! Create the client project</button></p>' : '') + '</div>';
+    if (Number(l.value)) {
+      html += '<div class="card">' + kv('Price', '<span class="num">' + money(l.value) + '</span>' + (l.billing === 'Monthly' ? ' a month' : l.billing === 'One-off' ? ' one-off' : '')) +
+        kv('Team cost', l.cost !== '' && l.cost != null ? '<span class="num">' + money(l.cost) + '</span>' : 'not set yet') +
+        (leadProfit(l) !== null ? kv('You’d keep', '<span class="num">' + money(leadProfit(l)) + '</span> ' + marginChip(num(l.value), num(l.cost))) : '') + '</div>';
+    }
     if (l.stage !== 'won' && l.stage !== 'lost') {
       html += '<div class="card"><h3>Next follow-up: ' + (l.nextFollowUp ? esc(niceDate(l.nextFollowUp)) : 'not set') + '</h3><div class="quick">' +
         [['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7], ['In 2 weeks', 14]].map(function (q) { return '<button type="button" data-follow="' + esc(id) + '" data-days="' + q[1] + '">' + q[0] + '</button>'; }).join('') + '</div></div>';
@@ -1066,6 +1365,146 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     html += '<div class="form-actions"><button class="btn quiet" type="button" data-edit="lead" data-id="' + esc(id) + '">Edit details</button>' + deleteBtn('leads', id, 'lead') + '</div>';
     openSheet(html);
     state.openSheet = function () { showLead(id); };
+  }
+
+  /* ---- detail: project ---- */
+  function showProject(id) {
+    var p = byId('projects', id); if (!p) return closeSheet();
+    var life = projectLife(p), ov = overrideMap(), now = thisMonth();
+    var fee = num(p.fee), cost = num(p.cost);
+    var html = sheetHead(p.name || p.service || 'Project', esc([clientName(p.clientId), p.service, p.team].filter(Boolean).join(' · ')));
+    html += '<div class="stats">' + stat('Usual month', money(fee), '', 'Team ' + money(cost)) +
+      stat('Profit so far', money(life.soFar.fee - life.soFar.cost), life.soFar.fee - life.soFar.cost < 0 ? 'bad' : 'good', life.soFar.months + ' month' + (life.soFar.months === 1 ? '' : 's') + (life.soFar.fee ? ', ' + pct(life.soFar.fee, life.soFar.cost) + '%' : '')) +
+      stat(life.ongoing ? 'Value to ' + monthName(life.until) : 'Whole project', money(life.soFar.fee + life.ahead.fee), '', life.ongoing ? 'if it carries on' : 'billed in total') + '</div>';
+    html += '<div class="card">' + kv('Runs', esc(period(p))) + kv('Billed so far', '<span class="num">' + money(life.soFar.fee) + '</span>') +
+      (life.ahead.months ? kv('Still to come', '<span class="num">' + money(life.ahead.fee) + '</span> (' + life.ahead.months + ' months)') : '') + '</div>';
+    var last = p.end || ((thisYear() + 1) + '-12'), list = [];
+    for (var m = p.start, g = 0; validYm(m) && m <= last && g < 360; m = ymAdd(m, 1), g++) list.push(m);
+    var hidden = Math.max(0, list.length - 36); list = list.slice(-36);
+    html += '<div class="section"><div class="section-head"><h2>Each month</h2><span class="hint">Tap a month if it was different (an extra job, a discount, a bonus to the team).</span></div><div class="card scroll-x"><table class="mtable"><thead><tr><th>Month</th><th>Billed</th><th>Team</th><th>Margin</th></tr></thead><tbody>' +
+      list.map(function (mm) {
+        var v = monthValue(p, mm, ov);
+        return '<tr class="tap' + (v.forecast ? ' fc' : '') + '" data-act="edit-month" data-id="' + esc(p.id) + '" data-month="' + mm + '"><td>' + monthName(mm) +
+          (v.edited ? ' <span class="chip warn">changed</span>' : '') + (v.forecast ? ' <span class="chip plain">forecast</span>' : '') + (mm === now ? ' <span class="chip good">now</span>' : '') +
+          '</td><td class="num">' + money(v.fee) + '</td><td class="num">' + money(v.cost) + '</td><td class="num">' + (v.fee ? pct(v.fee, v.cost) + '%' : '–') + '</td></tr>';
+      }).join('') + '</tbody></table>' + (hidden ? '<p style="color:var(--muted);margin:8px 0 0;font-size:.9rem">' + hidden + ' earlier months are counted in the totals.</p>' : '') + '</div></div>';
+    if (p.notes) html += '<div class="card"><h3>Notes</h3><p class="desc">' + esc(p.notes) + '</p></div>';
+    html += '<div class="form-actions"><button class="btn quiet" type="button" data-edit="project" data-id="' + esc(id) + '">Edit project</button>' +
+      (!p.end || p.end > now ? '<button class="btn" type="button" data-act="end-project" data-id="' + esc(id) + '">Ends this month</button>' : '') + '</div>';
+    html += '<div class="form-actions">' + deleteBtn('projects', id, 'project') + '</div>';
+    openSheet(html);
+    state.openSheet = function () { showProject(id); };
+  }
+
+  function showMonthEdit(pid, m) {
+    var p = byId('projects', pid); if (!p) return closeSheet();
+    var ov = overrideMap(), o = ov[pid + '|' + m], v = monthValue(p, m, ov);
+    state.openSheet = null;
+    var html = sheetHead(monthName(m), esc((p.name || p.service) + ' · ' + clientName(p.clientId)));
+    html += '<form class="form" data-month-form data-id="' + esc(pid) + '" data-month="' + m + '" novalidate>' +
+      '<div class="field"><label for="mf-fee">Billed this month ($)</label><input id="mf-fee" name="fee" type="number" inputmode="decimal" min="0" step="any" value="' + esc(v.fee) + '"></div>' +
+      '<div class="field"><label for="mf-cost">Paid to the team this month ($)</label><input id="mf-cost" name="cost" type="number" inputmode="decimal" min="0" step="any" value="' + esc(v.cost) + '"></div>' +
+      '<div class="calc" data-calc></div>' +
+      '<p style="margin:0;color:var(--muted);font-size:.9rem">Usual month: ' + money(p.fee) + ' billed, ' + money(p.cost) + ' team. Only this month changes.</p>' +
+      '<div class="form-actions"><button class="btn quiet" type="button" data-act="back-project" data-id="' + esc(pid) + '">Cancel</button><button class="btn primary" type="submit">Save</button></div>' +
+      (o ? '<button class="btn quiet big" type="button" data-act="month-reset" data-id="' + esc(o.id) + '" data-project="' + esc(pid) + '">Back to the usual numbers</button>' : '') + '</form>';
+    openSheet(html);
+    updateCalc($layer.querySelector('form'));
+  }
+
+  /* ---- monthly check-in: replaces copying last month's sheet ---- */
+  function showCheckIn(m) {
+    var ov = overrideMap(), ps = projectsIn(m), ck = monthCheck(m), t = { fee: 0, cost: 0 };
+    state.openSheet = function () { showCheckIn(m); };
+    var html = sheetHead('Check ' + monthName(m), ck ? 'Checked on ' + esc(niceDate(ck.checked)) + '. You can still change anything.' : 'Each project carries its usual numbers. Change only what’s different.');
+    html += '<div class="list">' + ps.map(function (p) {
+      var v = monthValue(p, m, ov); if (!isOwnCost(p)) { t.fee += v.fee; t.cost += v.cost; }
+      return '<div class="row"><div class="body"><div class="title">' + esc((clientName(p.clientId) || 'No client') + ' · ' + (p.name || p.service)) + '</div>' +
+        '<div class="sub num">Billed ' + money(v.fee) + ' · team ' + money(v.cost) + (v.edited ? ' <span class="chip warn">changed</span>' : '') + (isOwnCost(p) ? ' <span class="chip plain">CuCo cost</span>' : '') + '</div></div>' +
+        '<div class="right" style="gap:6px"><button class="btn quiet" type="button" data-act="check-edit" data-id="' + esc(p.id) + '" data-month="' + m + '">Change</button>' +
+        (p.start < m ? '<button class="btn quiet" type="button" data-act="check-stop" data-id="' + esc(p.id) + '" data-month="' + m + '" title="It finished last month">Finished</button>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    html += '<div class="card" style="margin-top:14px">' + kv('Billed in ' + monthName(m), '<span class="num">' + money(t.fee) + '</span>') + kv('Team', '<span class="num">' + money(t.cost) + '</span>') +
+      kv('Profit', '<span class="num">' + money(t.fee - t.cost) + '</span> ' + marginChip(t.fee, t.cost)) + '</div>';
+    html += '<div class="big-actions"><button class="btn quiet" type="button" data-new="project">+ New project this month</button>' +
+      '<button class="btn primary" type="button" data-act="check-done" data-month="' + m + '">' + (ck ? 'Done' : 'All correct: mark ' + monthName(m) + ' as checked') + '</button></div>';
+    openSheet(html);
+  }
+
+  /* ---- profit import (CSV made from the monthly Excel) ---- */
+  function showProfitImport() {
+    var html = sheetHead('Import projects from Excel');
+    html += '<div class="card"><h3>What the file needs</h3><p style="margin:0 0 8px;color:var(--muted)">A CSV with one row per project per month and these columns:</p>' +
+      '<p style="margin:0"><strong>month</strong> (like 2026-03), <strong>client</strong>, <strong>project</strong>, <strong>service</strong>, <strong>team</strong>, <strong>billed</strong>, <strong>team cost</strong></p>' +
+      '<p style="margin:8px 0 0;color:var(--muted)">Projects still running in the last two months of the file carry on as ongoing. Importing the same file again updates it; nothing is duplicated.</p></div>';
+    html += '<label class="file-drop" for="profit-file"><strong>Choose the CSV file</strong><input id="profit-file" type="file" accept=".csv,text/csv"></label><div class="err" id="profit-msg" style="margin-top:12px;color:var(--muted)"></div>';
+    openSheet(html);
+  }
+  function profitCsvRows(text) {
+    var rows = parseCsv(text.replace(/^﻿/, '')).filter(function (r) { return r.some(function (x) { return String(x).trim(); }); });
+    if (!rows.length) return null;
+    var head = rows[0].map(function (x) { return normName(x); });
+    function col() { for (var i = 0; i < arguments.length; i++) { var k = head.indexOf(arguments[i]); if (k >= 0) return k; } return -1; }
+    var c = { m: col('month', 'mes'), cl: col('client', 'cliente'), pr: col('project', 'proyecto'), sv: col('service', 'servicio'), tm: col('team', 'equipo'),
+      fee: col('billed', 'fee', 'facturado', 'cuco'), cost: col('team cost', 'cost', 'coste', 'outsite') };
+    if (c.m < 0 || c.cl < 0 || c.fee < 0) return null;
+    return rows.slice(1).map(function (r) {
+      return { month: String(r[c.m] || '').trim().slice(0, 7), client: String(r[c.cl] || '').trim(), project: c.pr >= 0 ? String(r[c.pr] || '').trim() : '',
+        service: c.sv >= 0 ? String(r[c.sv] || '').trim() : '', team: c.tm >= 0 ? String(r[c.tm] || '').trim() : '', fee: num(r[c.fee]), cost: c.cost >= 0 ? num(r[c.cost]) : 0 };
+    }).filter(function (r) { return validYm(r.month) && r.client; });
+  }
+  /** Turns month rows into clients, projects and month numbers, matching what is already there by name. */
+  function buildProfitImport(rows) {
+    var now = new Date().toISOString(), ov = overrideMap();
+    var clients = {}, newClients = [];
+    DB.clients.forEach(function (c) { clients[normName(c.name)] = c; });
+    var existing = {}; DB.projects.forEach(function (p) { existing[p.clientId + '|' + normName(p.name) + '|' + normName(p.service)] = p; });
+    var all = rows.map(function (r) { return r.month; }).sort(), last = all[all.length - 1], prev = ymAdd(last, -1);
+    var groups = {}, order = [];
+    rows.forEach(function (r) {
+      r.project = r.project || r.service || 'Project'; r.service = r.service || 'Other';
+      var key = normName(r.client) + '|' + normName(r.project) + '|' + normName(r.service);
+      if (!groups[key]) { groups[key] = { r: r, months: {}, team: {} }; order.push(key); }
+      var g = groups[key], x = g.months[r.month] || (g.months[r.month] = { fee: 0, cost: 0 });
+      x.fee += r.fee; x.cost += r.cost; // the same project twice in one month: add them up
+      r.team.split(/[,;/]/).forEach(function (n) { n = n.trim(); if (n) g.team[n.charAt(0).toUpperCase() + n.slice(1).toLowerCase()] = 1; });
+    });
+    var projects = [], months = [], running = {};
+    order.forEach(function (key) {
+      var g = groups[key], r = g.r, ms = Object.keys(g.months).sort(), lastM = ms[ms.length - 1];
+      var cn = normName(r.client), c = clients[cn];
+      if (!c) { c = { id: nid(), name: r.client, contact: '', email: '', phone: '', service: '', status: 'Past', notes: 'Added by the profit import', created: now }; clients[cn] = c; newClients.push(c); }
+      var ongoing = !!(g.months[last] && g.months[prev]);
+      if (ongoing) running[c.id] = 1;
+      var pk = c.id + '|' + normName(r.project) + '|' + normName(r.service), old = existing[pk];
+      var p = Object.assign({}, old || { id: nid(), clientId: c.id, notes: '', created: now }, {
+        name: r.project, service: r.service, team: Object.keys(g.team).join(', ') || (old && old.team) || '',
+        start: old && validYm(old.start) && old.start < ms[0] ? old.start : ms[0], end: ongoing ? '' : lastM,
+        fee: String(Math.round(g.months[lastM].fee * 100) / 100), cost: String(Math.round(g.months[lastM].cost * 100) / 100) });
+      existing[pk] = p; projects.push(p);
+      var span = []; for (var m0 = ms[0]; m0 <= lastM; m0 = ymAdd(m0, 1)) span.push(m0);
+      span.forEach(function (m) { // a month the project skipped in the file counts as 0, not as the usual fee
+        var x = g.months[m] || { fee: 0, cost: 0 }, o = ov[p.id + '|' + m];
+        months.push({ id: o ? o.id : nid(), projectId: p.id, month: m, fee: String(Math.round(x.fee * 100) / 100), cost: String(Math.round(x.cost * 100) / 100), created: now });
+      });
+    });
+    newClients.forEach(function (c) { if (running[c.id]) c.status = 'Active'; });
+    return { clients: newClients, projects: projects, months: months };
+  }
+  function profitImportFile(file) {
+    var msg = document.getElementById('profit-msg');
+    var reader = new FileReader();
+    reader.onload = function () {
+      var rows = profitCsvRows(String(reader.result || ''));
+      if (!rows || !rows.length) { msg.style.color = 'var(--bad)'; msg.textContent = 'This file doesn\'t have the columns month, client and billed. Please check it.'; return; }
+      var rec = buildProfitImport(rows);
+      msg.style.color = 'var(--muted)'; msg.textContent = 'Saving ' + rec.projects.length + ' projects and ' + rec.months.length + ' months…';
+      Backend.bulkSave(rec).then(function () { return LIVE ? reload() : render(); }).then(function () {
+        closeSheet(); state.view = 'profit'; state.profitClient = ''; store('cuco-office-view', 'profit'); render(); window.scrollTo(0, 0);
+        toast(rec.projects.length + ' projects imported' + (rec.clients.length ? ', ' + rec.clients.length + ' new clients' : ''));
+      }).catch(function (e) { msg.style.color = 'var(--bad)'; msg.textContent = 'Import stopped: ' + ((e && e.message) || e) + '. You can safely try again.'; });
+    };
+    reader.readAsText(file);
   }
 
   function kv(k, v) { return '<div class="kv"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
@@ -1088,7 +1527,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   /* ---- settings ---- */
   function showSettings() {
     var html = sheetHead('Settings');
-    html += '<div class="card"><h3>About</h3><p style="margin:0;color:var(--muted)">CuCo Office keeps clients, possible clients, to-dos and invoices in one place. ' +
+    html += '<div class="card"><h3>About</h3><p style="margin:0;color:var(--muted)">CuCo Office keeps clients, possible clients, government bids, to-dos and what each client project earns in one place. Invoicing stays in QuickBooks. ' +
       (LIVE ? 'Everything is saved to CuCo\'s private Google Sheet.' : 'This is a demo with example data.') + '</p></div>';
     html += '<div class="card"><h3>Tip</h3><p style="margin:0;color:var(--muted)">On your phone, use your browser\'s <strong>Add to Home Screen</strong> so CuCo Office opens like an app.</p></div>';
     html += LIVE ? '<button class="btn quiet big" type="button" data-act="logout">Sign out on this device</button>' : '<button class="btn quiet big" type="button" data-act="reset-demo">Reset demo data</button>';
@@ -1098,16 +1537,17 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   /* ================= events ================= */
   var armed = null;
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-nav],[data-act],[data-open],[data-new],[data-edit],[data-del],[data-stage],[data-follow],[data-quick],[data-copy],[data-todo-tab],[data-money-tab],[data-bid-tab],[data-people-tab],[data-net-filter],[data-scrim]');
+    var t = e.target.closest('[data-nav],[data-act],[data-open],[data-new],[data-edit],[data-del],[data-stage],[data-follow],[data-quick],[data-copy],[data-todo-tab],[data-profit-year],[data-profit-client],[data-bid-tab],[data-client-tab],[data-net-filter],[data-scrim]');
     if (!t) return;
     if (t.hasAttribute('data-scrim')) { if (e.target === t) closeSheet(); return; }
     var id = t.getAttribute('data-id');
 
     if (t.dataset.nav) { state.view = t.dataset.nav; store('cuco-office-view', state.view); closeSheet(); render(); window.scrollTo(0, 0); return; }
     if (t.dataset.todoTab) { state.todoTab = t.dataset.todoTab; render(); return; }
-    if (t.dataset.moneyTab) { state.moneyTab = t.dataset.moneyTab; render(); return; }
+    if (t.dataset.profitYear) { state.profitYear = Number(t.dataset.profitYear); render(); return; }
+    if (t.hasAttribute('data-profit-client')) { state.profitClient = t.getAttribute('data-profit-client'); state.view = 'profit'; store('cuco-office-view', 'profit'); closeSheet(); render(); window.scrollTo(0, 0); return; }
     if (t.dataset.bidTab) { state.bidTab = t.dataset.bidTab; render(); return; }
-    if (t.dataset.peopleTab) { state.peopleTab = t.dataset.peopleTab; render(); return; }
+    if (t.dataset.clientTab) { state.clientTab = t.dataset.clientTab; render(); return; }
     if (t.dataset.netFilter) { state.netFilter = t.dataset.netFilter; state.netLimit = 50; render(); return; }
     if (t.dataset.open) {
       e.stopPropagation();
@@ -1116,7 +1556,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
       else if (t.dataset.open === 'bid') showBid(id);
       else if (t.dataset.open === 'contact') showContact(id);
       else if (t.dataset.open === 'task') { state.openSheet = null; showForm('task', byId('tasks', id)); }
-      else if (t.dataset.open === 'invoice') { state.openSheet = null; showForm('invoice', byId('invoices', id)); }
+      else if (t.dataset.open === 'project') showProject(id);
       return;
     }
     if (t.dataset.new) { state.openSheet = null; var preset = t.dataset.client ? { clientId: t.dataset.client } : null; showForm(t.dataset.new, null, preset); return; }
@@ -1160,17 +1600,41 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
         save('tasks', Object.assign({}, tk, { done: tk.done ? '' : 'yes' }), tk.done ? 'Moved back to to-do' : 'Done!');
         break;
       }
-      case 'paid': {
-        e.stopPropagation();
-        var iv = byId('invoices', id);
-        save('invoices', Object.assign({}, iv, { paidOn: today() }), money(iv.amount) + ' marked as paid');
+      case 'edit-month': state.monthBack = ''; showMonthEdit(id, t.dataset.month); break;
+      case 'back-project': if (state.monthBack) showCheckIn(state.monthBack); else showProject(id); break;
+      case 'check-month': showCheckIn(t.dataset.month); break;
+      case 'check-edit': state.monthBack = t.dataset.month; showMonthEdit(id, t.dataset.month); break;
+      case 'check-stop': {
+        var ps = byId('projects', id), cmo = t.dataset.month;
+        state.openSheet = function () { showCheckIn(cmo); };
+        save('projects', Object.assign({}, ps, { end: ymAdd(cmo, -1) }), (ps.name || 'Project') + ' finished in ' + monthName(ymAdd(cmo, -1)));
         break;
       }
+      case 'check-done': {
+        var cmd = t.dataset.month, ck = monthCheck(cmd);
+        closeSheet();
+        save('checks', { id: ck ? ck.id : '', month: cmd, checked: today(), created: ck ? ck.created : '' }, monthName(cmd) + ' checked');
+        break;
+      }
+      case 'month-reset': {
+        var pid = t.dataset.project, back = state.monthBack;
+        state.openSheet = back ? function () { showCheckIn(back); } : function () { showProject(pid); };
+        remove('months', id, 'Back to the usual numbers');
+        break;
+      }
+      case 'end-project': {
+        var pe = byId('projects', id);
+        state.openSheet = function () { showProject(id); };
+        save('projects', Object.assign({}, pe, { end: thisMonth() < pe.start ? pe.start : thisMonth() }), 'Ends in ' + monthName(thisMonth()));
+        break;
+      }
+      case 'import-profit': showProfitImport(); break;
       case 'make-client': {
-        var ld = byId('leads', id);
-        var cid = nid();
-        save('clients', { id: cid, name: ld.name, contact: ld.contact, email: ld.email, phone: ld.phone, service: ld.service, status: 'Active', notes: '', created: new Date().toISOString() }, 'Added to clients');
-        showClient(cid);
+        var ld = byId('leads', id), ec = clientByName(ld.name), cid = ec ? ec.id : nid();
+        if (!ec) save('clients', { id: cid, name: ld.name, contact: ld.contact, email: ld.email, phone: ld.phone, service: ld.service, status: 'Active', notes: '', created: new Date().toISOString() }, 'Added to clients');
+        state.openSheet = null;
+        showForm('project', null, { clientId: cid, name: ld.service || 'Project', service: profitService(ld.service), fee: num(ld.value) ? String(num(ld.value)) : '', cost: ld.cost || '',
+          start: thisMonth(), end: ld.billing === 'One-off' ? thisMonth() : '', notes: ld.notes || '' });
         break;
       }
       case 'bid-status': {
@@ -1215,6 +1679,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
     var form = e.target;
     e.preventDefault();
     if (form.hasAttribute('data-form')) { submitForm(form); return; }
+    if (form.hasAttribute('data-month-form')) {
+      var pid = form.getAttribute('data-id'), mo = form.getAttribute('data-month'), o = overrideMap()[pid + '|' + mo], mb = state.monthBack;
+      state.openSheet = mb ? function () { showCheckIn(mb); } : function () { showProject(pid); };
+      save('months', { id: o ? o.id : '', projectId: pid, month: mo, fee: String(num(form.elements.fee.value)), cost: String(num(form.elements.cost.value)), created: o ? o.created : '' }, monthName(mo) + ' saved');
+      return;
+    }
     if (form.hasAttribute('data-note')) {
       var text = form.elements.text.value.trim();
       if (!text) return;
@@ -1225,9 +1695,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; tex
   document.addEventListener('input', function (e) {
     if (e.target.id === 'client-search') { state.clientQuery = e.target.value; state.focusSearch = true; render(); }
     if (e.target.id === 'net-search') { state.netQuery = e.target.value; state.netLimit = 50; state.focusSearch = true; render(); }
+    if (e.target.form && e.target.form.querySelector('[data-calc]')) updateCalc(e.target.form);
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'li-file' && e.target.files && e.target.files[0]) importFile(e.target.files[0]);
+    if (e.target.id === 'profit-file' && e.target.files && e.target.files[0]) profitImportFile(e.target.files[0]);
+    if (e.target.id === 'profit-client') { state.profitClient = e.target.value; render(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $layer.innerHTML) closeSheet(); });
   $fab.addEventListener('click', showAddMenu);

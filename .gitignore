@@ -1,0 +1,10 @@
+# confidential client figures: never commit
+/Proyectos *.xlsx
+/deliverables/private/
+~$*
+
+# real client names used by the Excel converter: never commit
+/tools/client_aliases.py
+# personal emails about the internship close
+/deliverables/04-email-tutora-cierre.md
+/deliverables/05-cierre-practicas.md

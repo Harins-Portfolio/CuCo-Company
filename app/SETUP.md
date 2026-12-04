@@ -32,7 +32,7 @@ This happens in the **Apps Script editor** (the tab that opened from *Extensions
 Then:
 
 1. Google asks for permissions: the Sheet, Gmail (to read bid alerts), sending email (the daily digest), external pages (the Urban League list) and triggers. You'll see "Google hasn't verified this app". That's normal for your own script: **Advanced → Go to CuCo Office (unsafe) → Allow**.
-2. Go back to the Sheet. You'll see tabs *Clients, Sales leads, To-dos, Invoices, Notes, Bids, LinkedIn network*, and a pop-up with:
+2. Go back to the Sheet. You'll see tabs *Clients, Sales leads, To-dos, Notes, Bids, Projects, Project months, LinkedIn network* (an old *Invoices* tab may also be there: invoicing is in QuickBooks, so the app no longer uses it), and a pop-up with:
    - **Access code**: what the owner types once per device.
    - **Webhook token**: for integrations (`INTEGRATIONS.md`). Keep it private.
 
@@ -46,7 +46,7 @@ Setup also schedules the **daily bid check at about 7am**.
 ## 4. Test it (10 minutes)
 
 - On your phone, open the URL → enter the code.
-- Add a possible client with today's follow-up. Tap **Done**. Add a client and an invoice, then tap **Paid**. Check the rows appear in the Sheet.
+- Add a possible client with today's follow-up. Tap **Done**. Tap **+ Add → Client project**, enter a monthly fee and team cost, and check that it shows in **Profit**. Check the rows appear in the Sheet.
 - Sheet menu **CuCo Office → Check for new bids now**. Then open the **Bids** tab and the Sheet's *Bids* tab. Urban League RFPs that aren't closed appear there, along with any bid-alert emails from the last 14 days. On 23 Nov all Urban League RFPs were closed, so an empty result is normal.
 - Delete your test rows.
 
@@ -63,19 +63,45 @@ Sheet menu **CuCo Office → Set email for the daily bid digest…** and enter t
 LinkedIn only lets the account owner download connections, so this is the one step that needs **her for 2 minutes** (the instructions are in Spanish in `deliverables/03-message-to-owner.md`):
 
 1. She requests the file: LinkedIn → **Me → Settings & Privacy → Data privacy → Get a copy of your data → Connections → Request archive**.
-2. She forwards you LinkedIn's email, or the `Connections.csv` file.
+2. She downloads the archive from LinkedIn's email (the link only works while she's logged in) and sends you the `.zip`, or just `Connections.csv` from inside it.
 3. In the app: **People → LinkedIn network → Import LinkedIn connections** → choose the file. 9,000 people take about a minute. Re-importing later skips people already there.
 
 **Don't** use browser extensions or tools that scrape LinkedIn or send messages automatically. That breaks LinkedIn's rules and can get her account restricted. The app writes the message for each person; she sends it herself.
 
 ## 8. Fill it in and hand over
 
-- Add the clients, open sales and unpaid invoices you know about.
-- Send her `deliverables/03-message-to-owner.md`.
+- Add the clients and open sales you know about. Load her project figures (section 9).
+- Send her `deliverables/CuCo-Office-Documentacion.pdf`.
+
+## 9. Profit tab: load her monthly project Excel
+
+The **Profit** tab replaces her monthly Excel: each project is entered **once** (client, service, monthly fee, team cost, start month, end month if it has one), and every month, year and client total is calculated from that. Nothing is typed into totals, so they can't break. Months after the current month show as a forecast.
+
+To bring in what she already has:
+
+1. On your computer: `python tools/excel_to_profit_csv.py "Proyectos 2025-2026.xlsx" deliverables/private/cuco-proyectos-2026.csv 2026`. It prints the billed and team cost per month: compare them with her sheets.
+2. In the app: **Profit → Import from Excel** → choose the CSV. Clients are matched by name (accents and capitals ignored), so importing again updates instead of duplicating.
+3. Delete the CSV afterwards, or keep it only in `deliverables/private/` (it's in `.gitignore`). It holds confidential client figures: never email it around or put it in a shared link.
+
+**History (2024–2025).** `python tools/excel_to_profit_csv.py "Proyectos 2025-2026.xlsx" deliverables/private/cuco-proyectos-2024-2026.csv 2024-2026`, then import that file the same way. It can go on top of the 2026 import: 2026 rows come out identical, so nothing is duplicated. This adds the 2024 and 2025 year tabs and the "vs last year" figures.
+- Client-name rules (which Excel names are the same client) go in `tools/client_aliases.py`, which is kept out of git because it holds real client names. Start from `tools/client_aliases_example.py`.
+- The converter also writes `…-review.txt` next to the CSV: which Excel names it grouped under one client (e.g. *Catalogo ACME*, *Stickers ACME* → ACME), and the rows that have an amount but no name, which are left out. Go through it with the owner; she can rename clients in the app afterwards (projects stay linked).
+- Nov–Dec 2023 have no team-cost column, so those months would show a 100% margin. Leave 2023 out unless she wants it (`2023-2026`).
+- Where the app and her sheet differ, it's the sheet's total formulas, not the rows (for example a cell added twice in a total).
+- Import **before** she starts using the monthly check-in: the import resets the months it covers.
+
+Day to day:
+- **Monthly check-in:** at the start of each month **Today** shows *Check December's numbers*. She taps **Change** for anything different, **Finished** for a project that ended last month, then **All correct**. This replaces copying last month's sheet.
+- **New project:** **+ Add → Client project**.
+- **A quote with team cost:** in **Sales**, enter the price, the team cost and monthly/one-off. When she marks it **Won**, **Create the client project** opens with everything filled in.
+- **A month was different** (extra work, a discount): open the project → tap the month → change it. **Back to the usual numbers** undoes it.
+- **A project finished:** open it → **Ends this month**.
+
+**Clients tab.** Client accounts (companies) are in their own **Clients** tab, with what's running now, billed this year and the margin. **People** is only the LinkedIn network. A client's status (working now / no work now) comes from its projects.
 
 ## Changing the app later
 
-Edit the code in Apps Script → **Deploy → Manage deployments** → ✏ → *Version:* **New version** → **Deploy**. The link stays the same.
+Edit the code in Apps Script (paste **both** `Code.gs` and `Index.html` when both changed) → **Deploy → Manage deployments** → ✏ → *Version:* **New version** → **Deploy**. The link stays the same. New tabs (*Projects*, *Project months*, *Month checks*) and new columns (*cost*, *billing* in *Sales leads*) are added automatically the first time they're used, so you don't need to run `setup` again.
 
 ## Good to know
 

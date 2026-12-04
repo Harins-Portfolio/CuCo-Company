@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CuCo Office – Documentación del proyecto</title>
+<style>
+@page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2F3A; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+h1, h2, h3 { font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; color: #1B1F2A; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.cover .band { background: #1B1F2A; color: #FAF7F2; padding: 28mm 16mm; border-radius: 6px; }
+.cover .eyebrow { color: #F2956A; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 10pt; margin: 0 0 6mm; }
+.cover h1 { color: #FAF7F2; font-size: 40pt; margin: 0 0 6mm; line-height: 1.05; }
+.cover .sub { font-size: 14pt; color: #E9E4DA; margin: 0; max-width: 140mm; }
+.cover .meta { font-size: 10.5pt; color: #4A4F5C; }
+.cover .meta td { padding: 1.5mm 6mm 1.5mm 0; vertical-align: top; }
+h2 { font-size: 16pt; margin: 9mm 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid #E2672F; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; page-break-inside: avoid; }
+th { background: #1B1F2A; color: #FAF7F2; text-align: left; padding: 2mm 2.5mm; font-weight: 600; }
+td { border-bottom: 1px solid #E3DACB; padding: 2mm 2.5mm; vertical-align: top; }
+tr:nth-child(even) td { background: #FAF7F2; }
+.box { background: #F1EBE2; border-left: 4px solid #E2672F; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; border-radius: 3px; page-break-inside: avoid; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.kpis { display: flex; gap: 4mm; margin: 3mm 0 4mm; }
+.kpi { flex: 1; background: #1B1F2A; color: #E9E4DA; border-radius: 4px; padding: 4mm; }
+.kpi b { display: block; font-size: 20pt; color: #F2956A; line-height: 1.1; }
+.ok { color: #2E6B34; font-weight: 600; }
+.wait { color: #A9411A; font-weight: 600; }
+.small { font-size: 9pt; color: #5D6270; }
+.pb { page-break-before: always; }
+.toc li { margin-bottom: 0.6mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="band">
+    <p class="eyebrow">Documentación del proyecto · Prácticas Business Analytics</p>
+    <h1>CuCo Office</h1>
+    <p class="sub">CRM, buscador de licitaciones públicas y panel de gestión diaria para Cuco Company. Gratuito y pensado para usarse desde el móvil.</p>
+  </div>
+  <div>
+    <table class="meta" style="width:auto">
+      <tr><td><b>Empresa</b></td><td>Cuco Company · Miami, Florida</td></tr>
+      <tr><td><b>Autor</b></td><td>Nikhil Harins, estudiante en prácticas (Business Analytics)</td></tr>
+      <tr><td><b>Fecha</b></td><td>3 de diciembre de 2026</td></tr>
+      <tr><td><b>Versión</b></td><td>1.0 · Documento de cierre de prácticas</td></tr>
+    </table>
+    <h3>Contenido</h3>
+    <ol class="toc">
+      <li>Resumen ejecutivo</li>
+      <li>Punto de partida y cuellos de botella</li>
+      <li>Metodología: cómo se ha trabajado</li>
+      <li>La solución: funcionalidades</li>
+      <li>Buscador de licitaciones: fuentes y viabilidad</li>
+      <li>Aspectos técnicos y funcionamiento</li>
+      <li>Implantación, mantenimiento y costes</li>
+      <li>Seguridad, acceso y protección de datos</li>
+      <li>Estado actual y próximos pasos</li>
+      <li>Anexo: guía rápida de uso</li>
+    </ol>
+  </div>
+</section>
+
+<h2>1. Resumen ejecutivo</h2>
+<p><b>CuCo Office</b> es una aplicación web privada y gratuita que reúne en una sola pantalla lo que más afecta a los ingresos de Cuco Company: licitaciones públicas que encajan con la agencia, posibles clientes, la red de LinkedIn de la dirección, tareas y cobros pendientes.</p>
+<div class="kpis">
+  <div class="kpi"><b>0 $</b>coste mensual</div>
+  <div class="kpi"><b>5</b>fuentes de licitaciones vigiladas</div>
+  <div class="kpi"><b>+9.000</b>contactos de LinkedIn listos para importar</div>
+  <div class="kpi"><b>&lt; 1 h</b>de mantenimiento al mes</div>
+</div>
+<p>La aplicación está terminada y probada con datos ficticios. Para ponerla en marcha con datos reales faltan tres pasos que dependen de accesos de la empresa (apartado 9): instalarla en la cuenta de Google de CuCo, recibir allí los avisos de licitaciones e importar el archivo de contactos de LinkedIn.</p>
+
+<h2>2. Punto de partida y cuellos de botella</h2>
+<h3>Objetivos de la empresa y principios de diseño</h3>
+<table>
+  <tr><th style="width:50%">Objetivos</th><th>Principios de diseño</th></tr>
+  <tr><td>1. Generar más ingresos (prioridad principal)</td><td>Coste cero: solo herramientas gratuitas</td></tr>
+  <tr><td>2. Recuperar tiempo dedicado a tareas manuales</td><td>Listo para usar desde el primer día, rápido y cómodo desde el móvil</td></tr>
+</table>
+
+<h3>Cuellos de botella</h3>
+<table>
+  <tr><th style="width:28%">Cuello de botella</th><th style="width:38%">Impacto en el negocio</th><th>Cómo lo resuelve CuCo Office</th></tr>
+  <tr><td><b>Licitaciones repartidas en 5 portales</b></td><td>Revisarlas exige entrar en cada portal y leer qué encaja; se pierden oportunidades por falta de tiempo o por plazo.</td><td>Revisión automática cada mañana, puntuación según el perfil de CuCo y recordatorio antes del plazo.</td></tr>
+  <tr><td><b>+9.000 contactos de LinkedIn con gran potencial</b></td><td>Una red muy valiosa que, por su tamaño, es difícil de priorizar y de seguir de forma manual.</td><td>Importación oficial, filtros por perfil (decisores, sector público y educativo, marketing) y mensaje listo para enviar.</td></tr>
+  <tr><td><b>Seguimientos, tareas y cobros en distintos lugares</b></td><td>Reunirlos en un solo lugar ayuda a que ningún seguimiento ni cobro se quede atrás.</td><td>Pantalla "Hoy" con lo que hay que hacer, a quién escribir y qué pagos están atrasados.</td></tr>
+  <tr><td><b>Agenda muy exigente de la dirección</b></td><td>El tiempo de la dirección es el recurso más valioso: las herramientas deben ahorrarlo desde el primer día.</td><td>Botones en lugar de formularios complejos, uso desde el móvil y resumen diario por email.</td></tr>
+</table>
+<p class="small">Los cuellos de botella se basan en la información facilitada por la empresa. Se recomienda validarlos en la reunión de cierre para ajustar el sistema.</p>
+
+<h2>3. Metodología: cómo se ha trabajado</h2>
+<table>
+  <tr><th style="width:22%">Fase</th><th>Trabajo realizado</th><th style="width:28%">Resultado</th></tr>
+  <tr><td><b>1. Análisis</b></td><td>Estudio del negocio, sus servicios y sus prioridades. Revisión de seis áreas de mejora: panel de gestión, CRM, automatización, asistente de IA, web y presencia digital, y el cliente de academia de tenis.</td><td>Prioridades claras: ingresos primero, tiempo después.</td></tr>
+  <tr><td><b>2. Viabilidad</b></td><td>Revisión de cada portal de licitaciones: acceso, APIs, avisos por email, condiciones de uso y archivo robots.txt (donde cada web indica qué permite automatizar).</td><td>Vía permitida por fuente (apartado 5).</td></tr>
+  <tr><td><b>3. Primer prototipo</b></td><td>Panel en Excel con CRM y tareas.</td><td>Evolucionó a una aplicación móvil, más ágil en el día a día.</td></tr>
+  <tr><td><b>4. Desarrollo</b></td><td>CuCo Office como aplicación web para móvil y ordenador, con buscador de licitaciones y red de LinkedIn.</td><td>Aplicación completa.</td></tr>
+  <tr><td><b>5. Pruebas</b></td><td>Pruebas con datos ficticios: pantallas, acciones, lectura de licitaciones, puntuación e importación de LinkedIn.</td><td>Funcionamiento verificado.</td></tr>
+  <tr><td><b>6. Documentación</b></td><td>Guía de instalación, análisis de fuentes, guía de integraciones y guía rápida de uso en español.</td><td>Traspaso posible sin depender del autor.</td></tr>
+</table>
+<div class="box"><p><b>Decisión clave:</b> cada versión se ha diseñado para ahorrar tiempo a la dirección. La solución evolucionó de una propuesta de automatización y un panel en Excel a una aplicación móvil, más rápida y cómoda de usar en el día a día.</p></div>
+
+<h2 class="pb">4. La solución: funcionalidades</h2>
+<table>
+  <tr><th style="width:20%">Pestaña</th><th>Qué hace</th><th style="width:20%">Objetivo</th></tr>
+  <tr><td><b>Hoy</b></td><td>Licitaciones nuevas que encajan, contactos a los que hacer seguimiento, tareas del día e indicadores: facturado este mes, beneficio del mes y valor de las posibles ventas.</td><td>Tiempo e ingresos</td></tr>
+  <tr><td><b>Licitaciones</b></td><td>Oportunidades públicas puntuadas ("Muy adecuada", "Posible", "No encaja"). Acciones: <i>We’ll bid</i> (nos presentamos: pasa a Ventas con recordatorio una semana antes del plazo), <i>Save</i> (guardar) o <i>Not for us</i> (no nos interesa).</td><td>Ingresos</td></tr>
+  <tr><td><b>Ventas</b></td><td>Embudo comercial: Nuevo → En conversación → Propuesta enviada → Ganado / Perdido, con valor estimado y recordatorios. Un cliente ganado se convierte en cliente con un toque.</td><td>Ingresos</td></tr>
+  <tr><td><b>Personas</b></td><td>Clientes (contacto, notas, facturado y margen del año) y red de LinkedIn con buscador, filtros y mensaje redactado en español o inglés para copiar y enviar manualmente.</td><td>Ingresos</td></tr>
+  <tr><td><b>Tareas</b></td><td>Tareas atrasadas, de hoy y de la semana.</td><td>Tiempo</td></tr>
+  <tr><td><b>Rentabilidad</b> <i>(Profit)</i></td><td>Sustituye al Excel mensual de proyectos. Cada proyecto se introduce una sola vez (cliente, servicio, cuota mensual, coste del equipo, mes de inicio y de fin) y la app calcula los meses, el año, la previsión del año siguiente y el margen por cliente y por servicio, con un panel filtrable por cliente. La facturación sigue en QuickBooks.</td><td>Ingresos</td></tr>
+</table>
+<p>Además: botón <b>Añadir</b> (posible cliente, cliente, proyecto, tarea o licitación), <b>resumen diario por email</b> con las nuevas licitaciones adecuadas, <b>recepción automática</b> de formularios de la web o de herramientas como Zapier, Make o n8n, y <b>exportación</b> de los datos a otro CRM en cualquier momento.</p>
+
+<h2>5. Buscador de licitaciones: fuentes y viabilidad</h2>
+<table>
+  <tr><th style="width:30%">Fuente (prioridad de la empresa)</th><th style="width:38%">Cómo llegan los datos</th><th>Estado</th></tr>
+  <tr><td>Urban League of Broward County</td><td>Página pública leída cada mañana (lo permite su robots.txt)</td><td class="ok">Automático; probado en la página real</td></tr>
+  <tr><td>Miami-Dade County (INFORMS)</td><td>Avisos por email del portal (requiere inicio de sesión; no tiene listado público)</td><td class="wait">Listo; faltan los avisos en el correo</td></tr>
+  <tr><td>Broward County (BPRO / Bonfire)</td><td>Avisos por email (su robots.txt prohíbe la lectura automática)</td><td class="wait">Listo; faltan los avisos en el correo</td></tr>
+  <tr><td>Miami-Dade Public Schools (DemandStar)</td><td>Avisos por email a proveedores registrados</td><td class="wait">Listo; faltan los avisos en el correo</td></tr>
+  <tr><td>Palm Beach School District (BidNet Direct)</td><td>Avisos por email (su robots.txt bloquea el área privada)</td><td class="wait">Listo; faltan los avisos en el correo</td></tr>
+</table>
+<div class="box"><p><b>Principio aplicado:</b> solo se automatiza lo que cada portal permite. No se entra con contraseñas ni se extraen datos de zonas privadas: tener usuario en un portal no da permiso para automatizarlo. Los avisos por email son la vía oficial que los portales ofrecen a los proveedores registrados.</p></div>
+<h3>Cómo se puntúa cada licitación</h3>
+<p>Se analizan el título y la descripción. Suman puntos los servicios de CuCo (marketing, publicidad, branding, redes sociales, comunicación, web, diseño, vídeo, contenidos, bilingüe) y sus certificaciones (SBE, MBE, WBE, HABE, LDB). Restan los sectores ajenos (construcción, climatización, limpieza, vehículos, equipos informáticos). Resultado: <b>Muy adecuada</b> (5 puntos o más), <b>Posible</b> (3–4) o <b>No encaja</b>.</p>
+<p class="small">Prueba con las 9 licitaciones reales de Urban League: "Marketing and Outreach Services" salió como muy adecuada, "Marketing Services RFQ" como posible, y portátiles, furgonetas, suelos y mobiliario como no encaja.</p>
+
+<h2 class="pb">6. Aspectos técnicos y funcionamiento</h2>
+<table>
+  <tr><th style="width:26%">Componente</th><th>Herramienta y función</th></tr>
+  <tr><td>Base de datos</td><td>Hoja de cálculo de Google con una pestaña por tipo de dato: clientes, ventas, tareas, notas, licitaciones, proyectos, meses de proyecto y red de LinkedIn. Para el uso diario no hace falta abrirla.</td></tr>
+  <tr><td>Aplicación</td><td>Google Apps Script (servicio gratuito de Google), publicada como aplicación web con alojamiento de Google.</td></tr>
+  <tr><td>Automatización</td><td>Tarea programada de Google cada mañana (7:00): lee la página de Urban League y los avisos por email, puntúa y envía el resumen.</td></tr>
+  <tr><td>Interfaz</td><td>HTML, CSS y JavaScript; adaptada a móvil y ordenador, con modo claro y oscuro.</td></tr>
+  <tr><td>Integraciones</td><td>Dirección privada (webhook) con token secreto para formularios web, Zapier, Make o n8n. Exportación CSV.</td></tr>
+</table>
+<h3>Flujo de funcionamiento</h3>
+<ol>
+  <li>Cada mañana, Google ejecuta la revisión de licitaciones.</li>
+  <li>Las licitaciones nuevas se guardan sin duplicados y se puntúan.</li>
+  <li>Si hay nuevas licitaciones adecuadas, se envía un resumen por email.</li>
+  <li>La dirección abre la app, ve la pantalla "Hoy" y decide con un toque.</li>
+</ol>
+<h3>Pruebas realizadas (todas con datos ficticios)</h3>
+<ul>
+  <li>Pantallas y acciones en navegador, en móvil y ordenador.</li>
+  <li>Lectura de la página real de Urban League: 9 licitaciones leídas correctamente.</li>
+  <li>Puntuación de licitaciones con casos reales y de ejemplo.</li>
+  <li>Lectura de un aviso de licitación de prueba por email, ejecutado en Google.</li>
+  <li>Importación de un archivo de LinkedIn de prueba, con duplicados y nombres con comas.</li>
+</ul>
+
+<h2>7. Implantación, mantenimiento y costes</h2>
+<h3>Costes</h3>
+<p><b>0 $.</b> Funciona con una cuenta gratuita de Google; no requiere servidores, licencias ni suscripciones. Mejoras opcionales con coste en el futuro: un agregador de licitaciones de pago o funciones de inteligencia artificial (por ejemplo, borradores de propuestas), con coste según el uso.</p>
+<h3>Puesta en marcha (unos 45 minutos, una sola vez)</h3>
+<ol>
+  <li>Instalar el sistema en la cuenta de Google de Cuco Company. Hoy está instalado en la cuenta del autor solo para pruebas.</li>
+  <li>Activar los avisos de licitaciones de cada portal y hacer que lleguen a ese correo (directamente o con una regla de reenvío).</li>
+  <li>Descargar el archivo de contactos de LinkedIn (solo puede hacerlo la titular; 2 minutos) e importarlo.</li>
+  <li>Generar un código de acceso y un token nuevos, exclusivos para la empresa.</li>
+</ol>
+<h3>Gestión autónoma</h3>
+<ul>
+  <li><b>Uso diario:</b> sin conocimientos técnicos; todo con botones (<i>Done</i>, <i>Paid</i>, <i>Add</i>).</li>
+  <li><b>Administración:</b> menú "CuCo Office" en la hoja de cálculo para ver o cambiar el código, buscar licitaciones al momento y configurar el resumen diario.</li>
+  <li><b>Mantenimiento:</b> menos de 1 hora al mes; revisar que llegan los avisos y, si se desea, ajustar las palabras clave (cambio documentado).</li>
+  <li><b>Documentación técnica entregada:</b> guía de instalación, análisis de fuentes, guía de integraciones y guía rápida de uso.</li>
+</ul>
+
+<h2 class="pb">8. Seguridad, acceso y protección de datos</h2>
+<table>
+  <tr><th style="width:28%">Aspecto</th><th>Medida</th></tr>
+  <tr><td>Datos de prueba</td><td>Todas las pruebas y la demostración usan datos ficticios, marcados como "(example)". No se ha introducido información real de la empresa ni de sus clientes.</td></tr>
+  <tr><td>Propiedad de los datos</td><td>Una vez instalado, todo queda en la cuenta de Google de Cuco Company, con historial de versiones y copias de seguridad de Google.</td></tr>
+  <tr><td>Control de acceso</td><td>Código de acceso privado; bloqueo de 10 minutos tras 10 intentos fallidos; el código se cambia en cualquier momento y cierra la sesión en todos los dispositivos. El código nunca se envía por email.</td></tr>
+  <tr><td>Conexión</td><td>Comunicaciones cifradas (HTTPS) con la infraestructura de Google.</td></tr>
+  <tr><td>Contraseñas de terceros</td><td>El sistema no guarda ni usa contraseñas de portales ni de LinkedIn.</td></tr>
+  <tr><td>Normas de terceros</td><td>Solo se automatiza donde el sitio lo permite. En LinkedIn solo se usa la exportación oficial; nada de extracción automática ni envío automático de mensajes, que incumplen sus normas y pueden restringir la cuenta.</td></tr>
+  <tr><td>Datos personales</td><td>Los contactos de LinkedIn se guardan solo en la cuenta privada de la empresa, para contacto profesional, y se pueden borrar en cualquier momento.</td></tr>
+  <tr><td>Protección técnica</td><td>Token secreto y filtro antispam en la recepción de formularios; el texto introducido nunca se ejecuta como fórmula.</td></tr>
+</table>
+<div class="box"><p><b>Recomendaciones al traspaso:</b></p>
+<ul><li>Activar la verificación en dos pasos en la cuenta de Google de la empresa.</li><li>Generar código de acceso y token nuevos al instalarlo.</li><li>Retirar el acceso del autor una vez completado el traspaso.</li></ul></div>
+
+<h2>9. Estado actual y próximos pasos</h2>
+<table>
+  <tr><th style="width:50%">Terminado y probado</th><th>Pendiente para la puesta en marcha</th></tr>
+  <tr><td>
+    <ul style="margin:0">
+      <li>Aplicación completa: CRM, ventas, tareas, rentabilidad por proyecto</li>
+      <li>Red de LinkedIn e importación</li>
+      <li>Buscador y puntuación de licitaciones</li>
+      <li>Lectura de Urban League y de avisos por email</li>
+      <li>Guías de instalación y uso</li>
+    </ul></td>
+  <td>
+    <ol style="margin:0">
+      <li>Instalarlo en la cuenta de Google de CuCo</li>
+      <li>Recibir allí los avisos de licitaciones</li>
+      <li>Importar los contactos reales de LinkedIn</li>
+    </ol></td></tr>
+</table>
+<h3>Lo que se necesita de la dirección (unos 10 minutos)</h3>
+<ol>
+  <li><b>Archivo de LinkedIn:</b> solicitarlo en LinkedIn → Configuración → Privacidad de datos → Obtener una copia de tus datos → Contactos.</li>
+  <li><b>Cuenta de Google de CuCo:</b> indicar el email donde se instalará el sistema.</li>
+  <li><b>Avisos de licitaciones:</b> confirmar que los avisos de los portales llegan a ese correo.</li>
+</ol>
+<h3>Propuesta de calendario</h3>
+<table>
+  <tr><th style="width:30%">Cuándo</th><th>Qué</th></tr>
+  <tr><td>3 de diciembre</td><td>Reunión de presentación y demostración. Acordar la instalación en la cuenta de CuCo.</td></tr>
+  <tr><td>4 de diciembre</td><td>Traspaso: instalación en la cuenta de CuCo, código nuevo, importación de LinkedIn si el archivo está disponible y retirada del acceso del autor.</td></tr>
+  <tr><td>Después</td><td>Uso diario desde el móvil con la guía rápida (anexo).</td></tr>
+</table>
+
+<h2 class="pb">Anexo: guía rápida de uso</h2>
+<div class="box"><p><b>Abre el enlace. Escribe tu código una vez. Listo.</b> Los botones de la app están en inglés; aquí se indica qué hace cada uno. En el móvil: Compartir → Añadir a pantalla de inicio, y se abre como una app.</p></div>
+<h3>Cada mañana, en <i>Today</i> (Hoy)</h3>
+<table>
+  <tr><th style="width:45%">Verás…</th><th>Haz esto</th></tr>
+  <tr><td>Licitaciones nuevas que encajan con CuCo</td><td>Tócala → <i>We’ll bid</i> (la pasa a Ventas) o <i>Not for us</i></td></tr>
+  <tr><td>A quién hacer seguimiento</td><td>Después de contactar, toca <i>Done</i></td></tr>
+  <tr><td>Tareas de hoy</td><td>Marca la casilla</td></tr>
+  <tr><td>Facturado y beneficio del mes</td><td>Toca para abrir <i>Profit</i></td></tr>
+</table>
+<h3>Red de LinkedIn</h3>
+<p><i>People</i> → <i>LinkedIn network</i> → filtro <i>Best to contact</i>. Abre un contacto, copia el mensaje (español o inglés), envíalo desde LinkedIn y toca <i>I contacted them</i>. Si hay interés, <i>Add to Sales</i>.</p>
+<h3>Botón naranja <i>Add</i> (añadir)</h3>
+<p>Posible cliente · Cliente nuevo · Proyecto de cliente · Tarea · Licitación.</p>
+<h3>Rentabilidad <i>(Profit)</i></h3>
+<p><b>Proyecto nuevo:</b> <i>Add → Client project</i>. <b>Un mes distinto</b> (trabajo extra, descuento): abre el proyecto, toca el mes y cámbialo. <b>Proyecto terminado:</b> ábrelo y toca <i>Ends this month</i>. Elige un cliente en el desplegable para ver su panel.</p>
+<p><b>Todo se guarda automáticamente</b> y nada se borra salvo que se pulse <i>Delete</i> dos veces.</p>
+<p class="small" style="margin-top:8mm">Documentación técnica complementaria (en inglés): SETUP.md (instalación), BID_SOURCES.md (fuentes de licitaciones), INTEGRATIONS.md (integraciones). Disponible bajo petición.</p>
+
+</body>
+</html>

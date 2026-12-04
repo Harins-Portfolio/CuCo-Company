@@ -10,18 +10,29 @@
  *   doPost         – integration webhook: website forms, Zapier, Make, n8n… add new leads (needs the webhook token)
  *   setup          – run once by whoever installs it (tabs, access code, webhook token, daily bid check)
  *   dailyBidCheck  – runs every morning: checks bid sources, emails a digest of new matching bids
+ *
+ * Profit (per client / project)
+ *   Projects        – one row per project: client, service, team, start and end month (YYYY-MM),
+ *                     usual monthly fee and monthly team cost. Empty end = ongoing.
+ *   Project months  – only the months that differ from the usual fee/cost (or that were imported
+ *                     from the old monthly Excel). Every other month uses the project's usual numbers.
+ *   The app adds these up per month, client and service, so totals can't break.
  */
 
 var TABLES = {
   clients:  { sheet: 'Clients',          cols: ['id', 'name', 'contact', 'email', 'phone', 'service', 'status', 'notes', 'created'] },
-  leads:    { sheet: 'Sales leads',      cols: ['id', 'name', 'contact', 'email', 'phone', 'source', 'service', 'value', 'stage', 'nextFollowUp', 'notes', 'created'] },
+  leads:    { sheet: 'Sales leads',      cols: ['id', 'name', 'contact', 'email', 'phone', 'source', 'service', 'value', 'stage', 'nextFollowUp', 'notes', 'created', 'cost', 'billing'] },
   tasks:    { sheet: 'To-dos',           cols: ['id', 'title', 'clientId', 'due', 'done', 'created'] },
-  invoices: { sheet: 'Invoices',         cols: ['id', 'clientId', 'number', 'amount', 'issued', 'due', 'paidOn', 'notes', 'created'] },
+  invoices: { sheet: 'Invoices',         cols: ['id', 'clientId', 'number', 'amount', 'issued', 'due', 'paidOn', 'notes', 'created'] }, // no longer used by the app (invoicing is in QuickBooks); kept so old data isn't lost
+  projects: { sheet: 'Projects',         cols: ['id', 'clientId', 'name', 'service', 'team', 'start', 'end', 'fee', 'cost', 'notes', 'created'] },
+  months:   { sheet: 'Project months',   cols: ['id', 'projectId', 'month', 'fee', 'cost', 'created'] },
+  checks:   { sheet: 'Month checks',     cols: ['id', 'month', 'checked', 'created'] }, // months the owner confirmed in the monthly check-in
   notes:    { sheet: 'Notes',            cols: ['id', 'parentType', 'parentId', 'text', 'created'] },
   bids:     { sheet: 'Bids',             cols: ['id', 'key', 'source', 'agency', 'title', 'ref', 'url', 'posted', 'due', 'description', 'status', 'created'] },
   network:  { sheet: 'LinkedIn network', cols: ['id', 'firstName', 'lastName', 'url', 'email', 'company', 'position', 'connectedOn', 'status', 'created'] }
 };
-var LOAD_ON_OPEN = ['clients', 'leads', 'tasks', 'invoices', 'notes', 'bids']; // network loads only when opened (it's big)
+var LOAD_ON_OPEN = ['clients', 'leads', 'tasks', 'notes', 'bids', 'projects', 'months', 'checks']; // network loads only when opened (it's big)
+var BULK_TYPES = ['clients', 'projects', 'months']; // what the profit import may write in one go
 
 var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I to avoid mix-ups
 
@@ -109,6 +120,7 @@ function api(code, action, payload) {
     case 'loadNetwork':   return readTable_('network');
     case 'importNetwork': return importNetwork_(payload.rows || []);
     case 'checkBids':     return checkBids_();
+    case 'bulkSave':      return bulkSave_(payload.records || {});
     default: throw new Error('Unknown action');
   }
 }
@@ -374,9 +386,50 @@ function loadAll_() {
 function sheetFor_(type) {
   var t = TABLES[type];
   if (!t) throw new Error('Unknown record type');
-  var sh = SpreadsheetApp.getActive().getSheetByName(t.sheet);
-  if (!sh) throw new Error('Tab "' + t.sheet + '" is missing. Run setup() again.');
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(t.sheet);
+  if (!sh) { // tabs added in a later version are created on first use, so no need to run setup again
+    sh = ss.insertSheet(t.sheet);
+    sh.getRange(1, 1, 1, t.cols.length).setValues([t.cols]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, sh.getMaxRows(), t.cols.length).setNumberFormat('@');
+  } else if (sh.getLastColumn() < t.cols.length) { // columns added in a later version: add their headers
+    var from = sh.getLastColumn() + 1, extra = t.cols.slice(from - 1);
+    if (extra.length) {
+      sh.getRange(1, from, 1, extra.length).setValues([extra]).setFontWeight('bold');
+      sh.getRange(1, from, sh.getMaxRows(), extra.length).setNumberFormat('@');
+    }
+  }
   return sh;
+}
+
+/** Saves many records at once (the profit import). Updates rows whose id exists, appends the rest. */
+function bulkSave_(records) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var out = {};
+    BULK_TYPES.forEach(function (type) {
+      var list = (records[type] || []).slice(0, 5000);
+      out[type] = 0;
+      if (!list.length) return;
+      var cols = TABLES[type].cols, sh = sheetFor_(type), last = sh.getLastRow();
+      var at = {};
+      if (last > 1) sh.getRange(2, 1, last - 1, 1).getValues().forEach(function (r, i) { if (r[0] !== '') at[String(r[0])] = i + 2; });
+      var add = [];
+      list.forEach(function (rec) {
+        if (!rec || !rec.id) return;
+        var row = cols.map(function (c) { return clean_(rec[c]); });
+        if (at[rec.id]) sh.getRange(at[rec.id], 1, 1, cols.length).setValues([row]);
+        else add.push(row);
+        out[type]++;
+      });
+      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, cols.length).setNumberFormat('@').setValues(add);
+    });
+    return out;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function readTable_(type) {
