@@ -79,6 +79,45 @@ A Python converter (`tools/excel_to_profit_csv.py`) migrates **three years of mo
 
 ---
 
+## Automations
+
+Everything below runs without anyone opening a spreadsheet. The owner only steps in when a decision is needed.
+
+| # | Automation | Trigger | What happens | Manual work it replaces |
+|---|---|---|---|---|
+| 1 | **Daily bid sweep** | Time trigger, every morning at about 7:00 | Reads the permitted public bid pages and bid-alert emails (Gmail search + label); dedupes against bids already seen; marks processed emails | Opening each portal and inbox to look for new tenders |
+| 2 | **Bid scoring** | Each new bid | Scores the bid against the agency's services and keywords (*Strong / Possible / Not a fit*) and flags the deadline (*3 days left*, *Closes today*) | Reading every notice to decide if it's relevant |
+| 3 | **Morning digest email** | After the sweep, only when there's something new | Sends the owner a short email listing the new matching bids; no email on quiet days | Remembering to check |
+| 4 | **Bid → pipeline handoff** | Owner taps *We'll bid* | Creates a Sales opportunity with a follow-up date one week before the deadline (or tomorrow if it's close) | Copying the bid into a tracker and setting a reminder |
+| 5 | **Inbound lead capture** | Website form, Zapier, Make or n8n posts to the webhook | Creates a *New* opportunity with today's follow-up date. Token check plus a hidden spam-trap field | Retyping website enquiries from email |
+| 6 | **Follow-up queue** | Every time the app opens | Lists who is due or overdue for a follow-up on the home screen, with counts on the menu | A memory or sticky-note system |
+| 7 | **Won → revenue** | Opportunity marked *Won* | Opens the client project pre-filled with fee, team cost, service line, start month (and end month for one-off work) | Re-entering the deal in the profitability sheet |
+| 8 | **Revenue roll-forward** | Every calculation | Ongoing retainers carry forward month by month; the following year is forecast automatically | Copying last month's tab and re-linking totals |
+| 9 | **Account status** | Every calculation | A client is *Working now* or *No work now* according to its running projects | Updating a status field by hand (and forgetting to) |
+| 10 | **Monthly close prompt** | First visit of each month | Asks the owner to confirm the month's numbers. Only the exceptions are typed, then the month is marked checked | Building a new month sheet |
+| 11 | **Margin alerts** | Every calculation | *Worth a look* lists projects keeping less than 20% after paying the team | Spotting thin margins by eye across tabs |
+| 12 | **Network prioritisation** | LinkedIn export imported | Tags thousands of connections (decision makers, government and schools, marketing) and drafts an outreach message in Spanish or English for the owner to send herself | Scrolling the network to decide who to contact |
+
+**Guardrails:**
+- Every automation works through official exports, public pages that allow it, or email the owner already receives.
+- Nothing logs into portals, scrapes LinkedIn or sends messages on the owner's behalf.
+
+---
+
+## Optimisation
+
+Beyond automating steps, the redesign changed *how much* work each process needs:
+
+- **Enter once, change by exception.** A retainer is typed once; after that, only the months that differ are touched. Monthly data entry dropped from every project to only what changed.
+- **Calculate, never store totals.** Every monthly, client, service-line and annual figure is derived on the fly. Whole classes of errors are gone: broken links, double-counted cells, totals typed by hand.
+- **One record per client.** About 260 spellings were consolidated into about 170 accounts, so revenue, margin and lifetime value add up per real client.
+- **Overhead out of client margin.** Rent, tools and the agency's own hosting were being read as unprofitable "clients". Separating them made the client ranking and the *Worth a look* list accurate.
+- **Expected margin at quote time.** Quotes carry a team cost, so deals are compared on profit, not price, before they're won.
+- **Fewer tools, not more.** Invoicing stays in QuickBooks: a duplicate invoices module was built, reviewed with the owner, and removed. The whole system runs on the Google account the agency already has, at **$0 a month**.
+- **Phone-first.** Everything the owner does day to day takes a few taps on a phone, between client meetings.
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -210,13 +249,24 @@ Client data, the legacy spreadsheet and the import files are **excluded from the
 
 ---
 
-## Results
+## Impact for the agency
 
-- **One source of truth** for accounts, pipeline, revenue and margin, in place of a monthly spreadsheet, loose quote rows and manual portal checks.
-- **The monthly close** went from rebuilding a spreadsheet tab to a 2-minute check-in.
-- **Three years of history** migrated, with every total reconciled against the source and differences explained.
-- **New visibility:** forecast from contracted retainers, margin by service line and by client, year-over-year change, client lifetime value, and expected margin on open deals.
-- **Overhead separated** from client profitability, so the client ranking reflects only the clients.
+| Before | After |
+|---|---|
+| A new spreadsheet tab every month, copied, retyped and relinked | A 2-minute monthly check-in: confirm the usual numbers, change only the exceptions |
+| Totals that could break silently (`#REF!`, `#NULL!`, cells counted twice) | Totals calculated from the rows every time; differences in the old sheets found and explained |
+| No forecast; the year started from zero | Contracted retainers forecast the next 12 months automatically |
+| Revenue per client blurred by spelling variants and overhead | One record per client, with annual and lifetime revenue, profit and margin |
+| Profit visible only as a monthly total | Margin by client, by service line and by project, with *vs last year* and thin-margin alerts |
+| Quotes as loose rows; no pipeline value | A staged pipeline with follow-up reminders, pipeline value and expected margin |
+| Bids found by visiting portals by hand | A morning email with scored bids, and one tap to move a bid into the pipeline |
+| Website enquiries retyped from email | Enquiries land in the pipeline automatically |
+| Client, pipeline and profit data in separate files | One source of truth, on a phone, at $0 a month |
+
+**What it means for the owner:**
+- **Time back.** The recurring admin (the monthly sheet, portal checks, retyping enquiries) is either automated or reduced to confirming exceptions.
+- **Better decisions.** She can see which clients and service lines actually make money, which projects run on thin margins, and how the year compares with the last, before she renews or prices work.
+- **Fewer missed opportunities.** Bids and follow-ups come to her instead of waiting to be found.
 
 ## What I'd do next
 
